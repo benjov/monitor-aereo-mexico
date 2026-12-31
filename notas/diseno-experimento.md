@@ -24,7 +24,7 @@
 
 **Errores agrupados por aeropuerto.** Las rutas de control comparten el AICM y sus choques.
 
-**El AICM está casi lleno** (`notebooks/13_operacion`). Casi todo el día opera cerca de su tope por hora, así que ahí la oferta casi no puede crecer y un rival nuevo tendría poco espacio. Sus rutas reaccionan distinto a un choque de demanda: estimar con y sin AICM, y agregar controles fuera de él.
+**El AICM está casi lleno** (`notebooks/13_operacion`). La AFAC lo declara saturado de 7:00 a 22:59 y opera cerca de su máximo de 46 operaciones por hora (DOF, 7 may 2026), así que ahí la oferta puede crecer poco y un rival nuevo tendría poco espacio. Sus rutas reaccionan distinto a un choque de demanda: estimar con y sin AICM, controlar por el aumento de 44 a 46 de 2026, y agregar controles fuera de él.
 
 **Calidad y costos.** Puntualidad por aerolínea en el AICM, solo hasta junio de 2025; combustible y margen de Volaris, anual. Son línea base, no alcanzan para medir el efecto.
 
