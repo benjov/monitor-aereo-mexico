@@ -1,4 +1,4 @@
-"""Puntualidad por aerolínea en el AICM (AFAC), horarios asignados del AICM y estados financieros de Volaris (SEC).
+"""Puntualidad por aerolínea en el AICM (AFAC), horarios asignados del AICM, estados financieros de Volaris (SEC) y precio de la turbosina (IMT).
 Son fuentes complementarias: si una no responde, se conserva lo último y el resto del monitor sigue."""
 import re, io, sys, json, time, html, datetime, requests, openpyxl, pandas as pd
 from concurrent.futures import ThreadPoolExecutor
@@ -67,7 +67,24 @@ def lee_sec():
         for x in sorted(h[t]["units"]["USD"], key=lambda x: x["filed"]):
             if x["form"].startswith("20-F") and x.get("start", "")[5:] == "01-01" and x["end"][5:] == "12-31" and x["start"][:4] == x["end"][:4]: o[(int(x["end"][:4]), n)] = x["val"]/1e6
     return pd.Series(o).unstack().rename_axis("anio").reset_index()
+
+# --- turbosina: el IMT publica el promedio mensual en una nota; aquí se acumulan
+IMT = "https://www.gob.mx"
+def baja_turbosina():
+    f = RAW/"imt/turbosina.csv"; v = pd.read_csv(f) if f.exists() else pd.DataFrame(columns=["anio", "mes", "precio", "url"])
+    pag = lambda p: baja(f"{IMT}/imt/archivo/articulos?order=DESC&page={p}").text.replace("\\/", "/")
+    with ThreadPoolExecutor(4) as e: L = "".join(e.map(pag, range(1, 5 if len(v) else 23)))
+    L = [IMT+a for a in dict.fromkeys(re.findall(r'(/imt/(?:es/)?articulos/[^"?\\]+)', L)) if re.search("turbos|aere|carga|pasajer|flujo", a)]; assert L, "el IMT cambió su lista de notas"
+    L = [u for u in L if u.rsplit("/", 1)[1] not in {x.rsplit("/", 1)[1] for x in v.url}]
+    def una(u):
+        t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<(script|style).*?</\1>|<[^>]+>", " ", baja(u).text, flags=re.S)))
+        m = re.search(r"litro de turbosina,? durante (\w+) de (20\d\d),? fue de ([\d.]+) pesos", t); return m and dict(anio=int(m[2]), mes=MESN.index(m[1].lower())+1, precio=float(m[3].rstrip(".")), url=u)
+    with ThreadPoolExecutor(4) as e: n = [x for x in e.map(una, L) if x]
+    d = pd.concat([v, pd.DataFrame(n, columns=v.columns)]) if n else v
+    assert not d.duplicated(["anio", "mes"]).any() and d.precio.between(3, 60).all(), "dos notas del IMT dan el mismo mes o hay un precio imposible"
+    guarda(f, d.sort_values(["anio", "mes"]).to_csv(index=False).encode())
+MESN = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 if __name__ == "__main__":
-    for f in (baja_puntualidad, baja_slots, baja_sec):
+    for f in (baja_puntualidad, baja_slots, baja_sec, baja_turbosina):
         try: f(); print(f.__name__, "ok")
         except Exception as e: print("AVISO", f.__name__, "no respondió; se conserva lo anterior:", type(e).__name__, str(e)[:120])

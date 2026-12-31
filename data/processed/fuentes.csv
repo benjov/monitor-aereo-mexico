@@ -34,6 +34,7 @@ enigh,"INEGI, ENIGH Nueva serie",https://www.inegi.org.mx/programas/enigh/nc/202
 enigh,"INEGI, ENIGH Nueva serie",https://www.inegi.org.mx/programas/enigh/nc/2024/,enigh/enigh2024_gastoshogar.zip,54.39,2026-12-30,74a1b9466764e2df83de11607947c2b7861e21a2e7d33793b0add391312e1ae0
 geo,OurAirports y Natural Earth,https://ourairports.com/data/,geo/airports.csv,12.8,2026-12-30,23576b3d9fd9b5de36615d2e9f59ffeeeadf98846a4f3a6327134a654c9c391f
 geo,OurAirports y Natural Earth,https://ourairports.com/data/,geo/ne50.geojson,3.08,2026-12-30,3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb
+imt,"IMT, notas mensuales de MONITOREAA",https://www.gob.mx/imt/archivo/articulos,imt/turbosina.csv,0.01,2026-12-30,f2b5016e01432cb978bd667ff16d238187c190965f059e1ed2e2c4c0ac1ff8cc
 inpc,"INEGI, INPC nacional y por ciudad",https://www.inegi.org.mx/app/indicesdeprecios/,inpc/inegi_mensual_ciudades.csv,0.42,2026-12-30,e18a4c1a35768d8f7a4131bdf50323f3a58069e9c5842ea5f19ed92063b608ed
 inpc,"INEGI, INPC nacional y por ciudad",https://www.inegi.org.mx/app/indicesdeprecios/,inpc/inegi_mensual_nacional.csv,0.01,2026-12-30,a2ccc6d0cd8d5ba075059bb5f2af232a84743401ea6c7a4ef57cd4ae9a3ca1ef
 inpc,"INEGI, INPC nacional y por ciudad",https://www.inegi.org.mx/app/indicesdeprecios/,inpc/inegi_quincenal_nacional.csv,0.02,2026-12-30,6d3ea70ca4e03fa807ad11201df3ff5af851e8cfba291bac3d4277236a165fd9

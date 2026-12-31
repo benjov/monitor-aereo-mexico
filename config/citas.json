@@ -5,11 +5,8 @@
   "otros": 4,
   "total": 12,
   "swa": 3.7,
-  "fuente": "GAO-26-107740"
- },
- "turbosina": {
-  "v": 114,
-  "fuente": "ALTA, citada por El CEO, 22 oct 2026"
+  "fuente": "GAO-26-107740",
+  "url": "https://files.gao.gov/reports/GAO-26-107740/index.html"
  },
  "aicm_tope": {
   "v": 46,
@@ -19,5 +16,9 @@
   "fecha": "7 may 2026",
   "fuente": "DOF, 7 may 2026, resolución AFAC DEC/AICM/2026/AFAC: máximo de 46 operaciones por hora; campo aéreo saturado de 7:00 a 22:59",
   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5786748"
+ },
+ "cna": {
+  "fuente": "CNA, comunicado CNA-022-2026 y nota técnica del expediente CNT-181-2025",
+  "url": "https://www.gob.mx/antimonopolio/prensa/el-pleno-de-la-cna-sujeta-fusion-entre-viva-aerobus-y-volaris-al-cumplimiento-de-condiciones"
  }
 }

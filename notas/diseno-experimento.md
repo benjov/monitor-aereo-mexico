@@ -33,3 +33,5 @@
 **Dos efectos distintos.** Las condiciones empiezan con la fusión, así que se mide el efecto conjunto. Separarlos exige variación entre rutas en qué condición aplica.
 
 **Pendiente.** Tamaño de muestra con tarifas reales; registro previo (OSF); solicitud a AFAC de pasajeros por aerolínea y ruta.
+
+**Fuentes.** Notificación y condiciones: CNA, nota técnica del expediente CNT-181-2025 y comunicado CNA-022-2026. Rival potencial: evaluación de Gol–Webjet en Brasil (CentroCompetencia) y estudios de EE. UU. en GAO-26-107740; ambos en `notas/mejores-practicas.md`. Turbosina: promedio mensual del IMT (`notebooks/13_operacion`); precio semanal por aeropuerto, ASA. Pasajeros y puntualidad: AFAC. Rutas a EE. UU.: T-100. Costos: informes de Volaris ante la SEC. Capacidad del AICM: DOF, 7 de mayo de 2026.
