@@ -7910,7 +7910,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .output_html .vm { color: #19177C } /* Name.Variable.Magic */
 .output_html .il { color: #666 } /* Literal.Number.Integer.Long */</style><div class="highlight"><pre><span></span><span class="sd">"""Rutas que Viva y Volaris anuncian en sus propios sitios. Sirve para contrastar las listas de Wikipedia.</span>
 <span class="sd">1. `mapas()`: el mapa del sitio (sitemap.xml), que cada aerolínea publica para robots, trae una página por ruta que vende.</span>
-<span class="sd">2. `paginas()`: abre la página de cada ruta por revisar y anota solo si muestra vuelos a la venta. NO guarda precios.</span>
+<span class="sd">2. `paginas()`: abre la página de cada ruta y cuenta las ofertas del recuadro destacado. NO guarda precios. Ese recuadro puede estar vacío aunque haya vuelos: no sirve como evidencia.</span>
 <span class="sd">Límite: también venden conexiones, así que aparecer aquí no prueba que el vuelo sea directo. Sus robots.txt permiten estas páginas; no se tocan reservaciones.</span>
 <span class="sd">Uso: python sitios.py            solo mapas (lo corre actualizar.sh)</span>
 <span class="sd">     python sitios.py --paginas  además revisa página por página (a mano; unos minutos)"""</span>
@@ -8391,7 +8391,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Una-prueba-que-no-funcion%C3%B3">Una prueba que no funcionó<a class="anchor-link" href="#Una-prueba-que-no-funcion%C3%B3">¶</a></h2><p>También se abrió la página de cada ruta para ver si mostraba vuelos a la venta (<code>python sitios.py --paginas</code>, 30 de diciembre de 2026). No distingue: Viva no muestra ofertas en rutas que sin duda vuela, como Guadalajara–AICM. No se usa como evidencia.</p>
+<h2 id="Una-prueba-que-no-sirvi%C3%B3">Una prueba que no sirvió<a class="anchor-link" href="#Una-prueba-que-no-sirvi%C3%B3">¶</a></h2><p>También se abrió la página de cada ruta para ver si mostraba vuelos a la venta (<code>python sitios.py --paginas</code>, 30 de diciembre de 2026). El conteo solo leyó el recuadro de oferta destacada, que a veces está vacío aunque la misma página muestre vuelos en otra parte. <strong>Corrección:</strong> una versión anterior decía que Viva no mostraba ofertas en Guadalajara–AICM; sí las muestra, fuera de ese recuadro. La prueba no se usa como evidencia en ningún sentido.</p>
 </div>
 </div>
 </div>

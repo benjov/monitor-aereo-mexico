@@ -1,6 +1,6 @@
 """Rutas que Viva y Volaris anuncian en sus propios sitios. Sirve para contrastar las listas de Wikipedia.
 1. `mapas()`: el mapa del sitio (sitemap.xml), que cada aerolínea publica para robots, trae una página por ruta que vende.
-2. `paginas()`: abre la página de cada ruta por revisar y anota solo si muestra vuelos a la venta. NO guarda precios.
+2. `paginas()`: abre la página de cada ruta y cuenta las ofertas del recuadro destacado. NO guarda precios. Ese recuadro puede estar vacío aunque haya vuelos: no sirve como evidencia.
 Límite: también venden conexiones, así que aparecer aquí no prueba que el vuelo sea directo. Sus robots.txt permiten estas páginas; no se tocan reservaciones.
 Uso: python sitios.py            solo mapas (lo corre actualizar.sh)
      python sitios.py --paginas  además revisa página por página (a mano; unos minutos)"""
