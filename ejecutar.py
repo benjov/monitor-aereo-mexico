@@ -7,7 +7,7 @@ import nbformat
 from nbclient import NotebookClient
 from nbconvert import HTMLExporter
 N = Path(__file__).resolve().parent/"notebooks"
-FASES = [["00","01","02","03","04","05","13"], ["06","07"], ["08","14"], ["09"], ["10","11","15"], ["12"]]
+FASES = [["00","01","02","03","04","05","13"], ["06","07"], ["08","14"], ["09"], ["10","15"], ["11"], ["12"]]
 INTERNOS = {"10","11","12","15"}   # nunca se exportan a docs/
 OPCIONALES = {"13","14"}      # fuentes complementarias: si fallan, se conserva su resultado anterior y el resto sigue
 sys.path.insert(0, str(N.parent/"etl"))
