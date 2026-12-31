@@ -47,6 +47,7 @@ puntualidad,"AFAC, índice de puntualidad del AICM",https://www.gob.mx/afac/acci
 puntualidad,"AFAC, índice de puntualidad del AICM",https://www.gob.mx/afac/acciones-y-programas/aeropuerto-internacional-de-la-ciudad-de-mexico-aicm-280442,puntualidad/aicm-2024.xlsx,0.12,2026-12-30,9c57ac7f5b73696e93dc923d3b3c0d008dd0e30f1da70117a803bc73ed6d4423
 puntualidad,"AFAC, índice de puntualidad del AICM",https://www.gob.mx/afac/acciones-y-programas/aeropuerto-internacional-de-la-ciudad-de-mexico-aicm-280442,puntualidad/aicm-2025.xlsx,0.11,2026-12-30,c023a4cd160099684d8cd80496814bb52312c7c79d7337d8f45929c27551e7ed
 sec,"SEC, datos estructurados de Volaris",https://data.sec.gov/api/xbrl/companyfacts/CIK0001520504.json,sec/volaris.json,0.71,2026-12-30,946289c59f17e8fc5a134acdc5ea00ab117614f2b698c886af56e6ee1a493142
+slots,"AICM, horarios asignados",https://www.aicm.com.mx/aicm/negocios/slots,slots/aerolineas.csv,0.02,2026-12-30,36c51a71998d2cc8e6e830b1dc380dd67bf40c05187fbf8180a55f6489f1ecfc
 slots,"AICM, horarios asignados",https://www.aicm.com.mx/aicm/negocios/slots,slots/semanas.csv,0.01,2026-12-30,70191992cc42580456121e22f907e7e67f527c9f102bdd8a10ebfff3deb731ca
 t100,"BTS, T-100 internacional",https://www.transtats.bts.gov/,t100/t100_2019.csv,11.84,2026-12-30,b3dbf8dbe76912752cde1ceb4614fd7d80b8ae9a2edbdb209b648822a9cf3309
 t100,"BTS, T-100 internacional",https://www.transtats.bts.gov/,t100/t100_2024.csv,13.9,2026-12-30,d6afcca37c053e578feb8377ddb62eb49d3374f4e5c4afc24cc4762d1fc0289d

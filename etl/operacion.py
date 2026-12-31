@@ -49,12 +49,31 @@ def tabla_slots(t):
     o = [(d, int(r[0][:2]), int(v)) for r in f[1:] if re.match(r"\d\d:00", r[0]) for d, v in zip(dias, r[2:])]
     tot = next(r for r in f if r[0] == "Total")[1:]; assert len(o) == 168 and all(sum(v for d, _, v in o if d == x) == int(t) for x, t in zip(dias, tot)), "los horarios no suman el total impreso"
     return o
-def baja_slots():
+def detalle_slots(t, h):
+    """Al dar clic en una hora, el AICM lista cada horario con el código OACI de su aerolínea."""
+    f = [[x.strip() for x in re.sub(r"<[^>]+>", "|", r).split("|") if x.strip()] for r in re.findall(r"<tr.*?</tr>", t, re.S)]
+    o = [r for r in f if r and re.fullmatch(r"\d\d:\d\d:\d\d", r[0])]
+    assert all(len(r) == 3 and int(r[0][:2]) == h and re.fullmatch(r"[A-Z0-9]{2,3}", r[2]) for r in o), "cambió el detalle de horarios"
+    return [r[2] for r in o]
+def semanas_slots():
     p = [html.unescape(x) for x in dict.fromkeys(re.findall(r'href="(/aicm/negocios/slots/(?:slots-vigentes|actualizacion)[^"]*fechaini=[^"]*)"', baja(AICM).text))]
-    hoy = datetime.date.today().isoformat(); p = sorted({x[-10:]: x for x in p if x[-10:] >= hoy}.items())[:4]   # las cuatro semanas siguientes
-    assert p, "no hay semanas publicadas hacia adelante"; o = []
-    for _, u in p: o += tabla_slots(baja("https://www.aicm.com.mx"+u).text); time.sleep(1)
+    hoy = datetime.date.today().isoformat(); p = sorted({x[-10:]: "https://www.aicm.com.mx"+x for x in p if x[-10:] >= hoy}.items())[:4]   # las cuatro semanas siguientes
+    assert p, "no hay semanas publicadas hacia adelante"; return p
+def baja_slots():
+    o = []
+    for _, u in semanas_slots(): o += tabla_slots(baja(u).text); time.sleep(1)
     guarda(RAW/"slots/semanas.csv", pd.DataFrame(o, columns=["fecha", "hora", "asignados"]).sort_values(["fecha", "hora"]).to_csv(index=False).encode())
+def baja_aerolineas():
+    """De quién es cada horario, en una sola semana: son 168 consultas a un sitio lento, así que solo se renueva cada dos semanas."""
+    f = RAW/"slots/aerolineas.csv"
+    if f.exists() and pd.read_csv(f).fecha.max() >= datetime.date.today().isoformat(): return
+    ini, u = semanas_slots()[-2:][0]; T = {(d, h): v for d, h, v in tabla_slots(baja(u).text)}; dias = sorted({d for d, _ in T}); assert dias[0] == ini
+    def una(k):
+        i, h = k; q = detalle_slots(baja(u.replace("periodo=0", f"periodo=0&dia={i+1}&hora={h}")).text, h); time.sleep(.3)
+        assert len(q) == T[dias[i], h], f"el detalle de {dias[i]} {h} h trae {len(q)} horarios y la tabla {T[dias[i], h]}"
+        return [(dias[i], h, a) for a in q]
+    with ThreadPoolExecutor(3) as e: A = [x for r in e.map(una, [(i, h) for i in range(7) for h in range(24) if T[dias[i], h]]) for x in r]
+    guarda(f, pd.DataFrame(A, columns=["fecha", "hora", "aerolinea"]).value_counts().rename("asignados").reset_index().sort_values(["fecha", "hora", "aerolinea"]).to_csv(index=False).encode())
 
 # --- Volaris ante la SEC
 TAGS = {"ingresos": "RevenueFromRenderingOfTransportServices", "pasaje": "RevenueFromRenderingOfPassengerTransportServices", "combustible": "FuelExpense", "operacion": "ProfitLossFromOperatingActivities", "neta": "ProfitLoss"}
@@ -85,6 +104,6 @@ def baja_turbosina():
     guarda(f, d.sort_values(["anio", "mes"]).to_csv(index=False).encode())
 MESN = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 if __name__ == "__main__":
-    for f in (baja_puntualidad, baja_slots, baja_sec, baja_turbosina):
+    for f in (baja_puntualidad, baja_slots, baja_aerolineas, baja_sec, baja_turbosina):
         try: f(); print(f.__name__, "ok")
         except Exception as e: print("AVISO", f.__name__, "no respondió; se conserva lo anterior:", type(e).__name__, str(e)[:120])

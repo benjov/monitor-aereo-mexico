@@ -6,7 +6,7 @@
    "id": "boletos",
    "bloque": "Precios",
    "texto": "Vender al menos 50% de los boletos de cada ruta doméstica a una tarifa base igual o menor al costo por asiento",
-   "plazo": "Hasta que entre un nuevo competidor (el comunicado dice “al mercado mexicano”)",
+   "plazo": "Hasta que entre un nuevo competidor; la nota técnica también habla del “crecimiento de un operador”",
    "datos": "privado",
    "mide": "Tarifas y costo por asiento por ruta. Solo lo ve el auditor; por fuera se aproxima con captura de tarifas publicadas.",
    "metrica": null
@@ -51,7 +51,7 @@
    "id": "rutas",
    "bloque": "Oferta",
    "texto": "No eliminar ninguna ruta y mantener un mínimo de vuelos semanales en las domésticas",
-   "plazo": "Hasta que entre un nuevo competidor (el comunicado dice “al mercado mexicano”)",
+   "plazo": "Hasta que entre un nuevo competidor; la nota técnica también habla del “crecimiento de un operador”",
    "datos": "parcial",
    "mide": "Rutas operadas por aerolínea (AFAC, total) y vuelos por par de ciudades (AFAC, sin aerolínea). El mínimo semanal no es público.",
    "metrica": "rutas"
@@ -86,7 +86,7 @@
   {
    "id": "laboral",
    "bloque": "Laboral",
-   "texto": "Respetar condiciones laborales y mantener el número de pilotos y tripulantes de cabina",
+   "texto": "Respetar condiciones laborales y mantener el número de pilotos y tripulantes de cabina; ante una baja, iniciar la contratación de un sustituto",
    "plazo": "10 años",
    "datos": "parcial",
    "mide": "Reportes anuales de emisoras y contratos colectivos depositados. La flota (AFAC) sirve de alerta temprana.",
@@ -109,6 +109,7 @@
   "Si incumplen: multa de hasta 12% de los ingresos, posible desconcentración y, según el artículo 65 de la ley, la operación puede volver a investigarse."
  ],
  "diferencias": [
+  "Cuándo terminan: en boletos a costo y en rutas, la nota técnica dice “hasta en tanto no entre un nuevo competidor”; más adelante agrega que varias condiciones dependen de “la entrada o crecimiento de un operador”, sin decir cuáles. El comunicado habla de un competidor nuevo “al mercado mexicano”. No es lo mismo: con “crecimiento”, bastaría que se expanda una aerolínea que ya opera.",
   "Boletos a costo: la nota técnica habla de cada ruta doméstica y de una tarifa igual o menor al costo; el comunicado, de todas las rutas y de un precio igual al costo.",
   "Precio más barato del continente: la nota habla del precio de los boletos; el comunicado, del precio por asiento.",
   "Frecuencias mínimas: la nota las limita a rutas domésticas; el comunicado dice en todas."
