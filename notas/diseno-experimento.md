@@ -24,6 +24,10 @@
 
 **Errores agrupados por aeropuerto.** Las rutas de control comparten el AICM y sus choques.
 
+**El AICM está casi lleno** (`notebooks/13_operacion`). Casi todo el día opera cerca de su tope por hora, así que ahí la oferta casi no puede crecer y un rival nuevo tendría poco espacio. Sus rutas reaccionan distinto a un choque de demanda: estimar con y sin AICM, y agregar controles fuera de él.
+
+**Calidad y costos.** Puntualidad por aerolínea en el AICM, solo hasta junio de 2025; combustible y margen de Volaris, anual. Son línea base, no alcanzan para medir el efecto.
+
 **Lo que hay que poder responder.** Eficiencias; qué habría pasado sin la fusión, incluida la salida de una aerolínea; autobús como sustituto; entrada de rivales; y si las tarifas bajan. El método se fija antes y se reporta cualquiera que sea el resultado.
 
 **Dos efectos distintos.** Las condiciones empiezan con la fusión, así que se mide el efecto conjunto. Separarlos exige variación entre rutas en qué condición aplica.
