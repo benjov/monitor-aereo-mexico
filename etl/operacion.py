@@ -1,0 +1,73 @@
+"""Puntualidad por aerolínea en el AICM (AFAC), horarios asignados del AICM y estados financieros de Volaris (SEC).
+Son fuentes complementarias: si una no responde, se conserva lo último y el resto del monitor sigue."""
+import re, io, sys, json, time, html, datetime, requests, openpyxl, pandas as pd
+from concurrent.futures import ThreadPoolExecutor
+from comun import RAW
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/140 Safari/537.36"}
+PUNT = "https://www.gob.mx/afac/acciones-y-programas/aeropuerto-internacional-de-la-ciudad-de-mexico-aicm-280442"
+AICM = "https://www.aicm.com.mx/aicm/negocios/slots"
+SEC = "https://data.sec.gov/api/xbrl/companyfacts/CIK0001520504.json"
+def baja(u, h=UA):
+    r = requests.get(u, headers=h, timeout=60); r.raise_for_status(); return r
+def guarda(f, c):
+    f.parent.mkdir(parents=True, exist_ok=True)
+    if not f.exists() or f.read_bytes() != c: f.write_bytes(c); print("nuevo", f.name)
+
+# --- puntualidad
+def baja_puntualidad(desde=2018):
+    L = {}
+    for u, t in re.findall(r'<a[^>]*href="([^"]*cms/uploads/attachment/file/[^"]*)"[^>]*>(.*?)</a>', baja(PUNT).text, re.S):
+        if m := re.search(r"AICM\s+(20\d\d)", html.unescape(re.sub("<[^>]+>", "", t))): L[int(m[1])] = u if u[0] == "h" else "https://www.gob.mx"+u
+    L = {y: u for y, u in L.items() if y >= desde}; assert len(L) >= 8, "AFAC cambió la página de puntualidad"
+    def una(y):
+        c = baja(L[y]).content; assert c[:2] == b"PK", f"puntualidad {y}: no es Excel"; guarda(RAW/f"puntualidad/aicm-{y}.xlsx", c)
+    with ThreadPoolExecutor(3) as e: list(e.map(una, sorted(L)))
+CLAVE = {"VIV": "Viva", "VOI": "Volaris", "AMX": "Aeroméxico", "SLI": "Aeroméxico"}   # SLI es Connect
+MED = [("total de operaciones", "ops"), ("% operaciones a tiempo", "a_tiempo"), ("% operaciones con demora imputable", "imputable"), ("% operaciones con demora", "demora"), ("índice de puntualidad", "indice")]
+def lee_puntualidad():
+    """Una fila por aerolínea y mes. El índice de AFAC solo descuenta las demoras imputables a la aerolínea; `a_tiempo` descuenta todas."""
+    o = []
+    for f in sorted((RAW/"puntualidad").glob("aicm-*.xlsx")):
+        y, e, meses = int(f.stem[-4:]), None, None
+        for r in openpyxl.load_workbook(f, data_only=True, read_only=True)["Operación"].iter_rows(values_only=True):
+            r = list(r); s = [re.sub(r"\s+", " ", str(x)).strip() if isinstance(x, str) else x for x in r]
+            if "IATA" in s: meses = [i for i, x in enumerate(s) if isinstance(x, str) and re.match(r"[A-Z][a-z]{2} ?/", x)][:12]; e = None; continue
+            c = next((x for x in s if isinstance(x, str) and re.fullmatch(r"[A-Z0-9]{3}", x)), None)
+            if c: e = c
+            elif any(isinstance(x, str) and re.match("promedio|empresas", x, re.I) for x in s): e = None
+            if e not in CLAVE or not meses: continue
+            k = next((m for x in s if isinstance(x, str) for t, m in MED if x.lower().startswith(t)), None)
+            if k: o += [(CLAVE[e], e, y, j+1, k, float(r[i])) for j, i in enumerate(meses) if i < len(r) and isinstance(r[i], (int, float))]
+    d = pd.DataFrame(o, columns="aerolinea clave anio mes medida valor".split())
+    assert not d.duplicated(["clave", "anio", "mes", "medida"]).any(), "renglones repetidos"
+    return d.pivot(index=["aerolinea", "clave", "anio", "mes"], columns="medida", values="valor").reset_index().query("ops > 0")
+
+# --- horarios del AICM
+def tabla_slots(t):
+    f = [[x.strip() for x in re.sub(r"\s+", " ", re.sub("<[^>]+>", "|", r)).split("|") if x.strip()] for r in re.findall(r"<tr.*?</tr>", t, re.S)]; f = [r for r in f if r]
+    dias = [x for x in f[0] if re.fullmatch(r"20\d\d-\d\d-\d\d", x)]; assert len(dias) == 7, "cambió la tabla de horarios"
+    o = [(d, int(r[0][:2]), int(v)) for r in f[1:] if re.match(r"\d\d:00", r[0]) for d, v in zip(dias, r[2:])]
+    tot = next(r for r in f if r[0] == "Total")[1:]; assert len(o) == 168 and all(sum(v for d, _, v in o if d == x) == int(t) for x, t in zip(dias, tot)), "los horarios no suman el total impreso"
+    return o
+def baja_slots():
+    p = [html.unescape(x) for x in dict.fromkeys(re.findall(r'href="(/aicm/negocios/slots/(?:slots-vigentes|actualizacion)[^"]*fechaini=[^"]*)"', baja(AICM).text))]
+    hoy = datetime.date.today().isoformat(); p = sorted({x[-10:]: x for x in p if x[-10:] >= hoy}.items())[:4]   # las cuatro semanas siguientes
+    assert p, "no hay semanas publicadas hacia adelante"; o = []
+    for _, u in p: o += tabla_slots(baja("https://www.aicm.com.mx"+u).text); time.sleep(1)
+    guarda(RAW/"slots/semanas.csv", pd.DataFrame(o, columns=["fecha", "hora", "asignados"]).sort_values(["fecha", "hora"]).to_csv(index=False).encode())
+
+# --- Volaris ante la SEC
+TAGS = {"ingresos": "RevenueFromRenderingOfTransportServices", "pasaje": "RevenueFromRenderingOfPassengerTransportServices", "combustible": "FuelExpense", "operacion": "ProfitLossFromOperatingActivities", "neta": "ProfitLoss"}
+def baja_sec():
+    c = baja(SEC, {"User-Agent": "monitor-aereo/1.0"}).content; json.loads(c); guarda(RAW/"sec/volaris.json", c)
+def lee_sec():
+    """Años completos del informe 20-F. Si un año aparece en varios informes, vale el más reciente."""
+    h = json.loads((RAW/"sec/volaris.json").read_bytes())["facts"]["ifrs-full"]; o = {}
+    for n, t in TAGS.items():
+        for x in sorted(h[t]["units"]["USD"], key=lambda x: x["filed"]):
+            if x["form"].startswith("20-F") and x.get("start", "")[5:] == "01-01" and x["end"][5:] == "12-31" and x["start"][:4] == x["end"][:4]: o[(int(x["end"][:4]), n)] = x["val"]/1e6
+    return pd.Series(o).unstack().rename_axis("anio").reset_index()
+if __name__ == "__main__":
+    for f in (baja_puntualidad, baja_slots, baja_sec):
+        try: f(); print(f.__name__, "ok")
+        except Exception as e: print("AVISO", f.__name__, "no respondió; se conserva lo anterior:", type(e).__name__, str(e)[:120])

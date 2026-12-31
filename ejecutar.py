@@ -7,7 +7,7 @@ import nbformat
 from nbclient import NotebookClient
 from nbconvert import HTMLExporter
 N = Path(__file__).resolve().parent/"notebooks"
-FASES = [["00","01","02","03","04","05"], ["06","07"], ["08"], ["09"], ["10","11"], ["12"]]
+FASES = [["00","01","02","03","04","05","13"], ["06","07"], ["08"], ["09"], ["10","11"], ["12"]]
 INTERNOS = {"10","11","12"}   # nunca se exportan a docs/
 def corre(p):
     if p.name.startswith("06") and not list((N.parent/"data/raw/enigh").glob("*.zip")): return f"{p.stem}: sin microdatos aquí, se conserva el resultado guardado"

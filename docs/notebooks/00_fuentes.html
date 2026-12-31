@@ -7838,6 +7838,9 @@ a.anchor-link {
        <span class="s2">"inpc"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"INEGI, INPC nacional y por ciudad"</span><span class="p">,</span> <span class="s2">"https://www.inegi.org.mx/app/indicesdeprecios/"</span><span class="p">),</span>
        <span class="s2">"enigh"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"INEGI, ENIGH Nueva serie"</span><span class="p">,</span> <span class="s2">"https://www.inegi.org.mx/programas/enigh/nc/2024/"</span><span class="p">),</span>
        <span class="s2">"geo"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"OurAirports y Natural Earth"</span><span class="p">,</span> <span class="s2">"https://ourairports.com/data/"</span><span class="p">),</span>
+       <span class="s2">"puntualidad"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"AFAC, índice de puntualidad del AICM"</span><span class="p">,</span> <span class="s2">"https://www.gob.mx/afac/acciones-y-programas/aeropuerto-internacional-de-la-ciudad-de-mexico-aicm-280442"</span><span class="p">),</span>
+       <span class="s2">"slots"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"AICM, horarios asignados"</span><span class="p">,</span> <span class="s2">"https://www.aicm.com.mx/aicm/negocios/slots"</span><span class="p">),</span>
+       <span class="s2">"sec"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"SEC, datos estructurados de Volaris"</span><span class="p">,</span> <span class="s2">"https://data.sec.gov/api/xbrl/companyfacts/CIK0001520504.json"</span><span class="p">),</span>
        <span class="s2">"cna"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"CNA, nota técnica"</span><span class="p">,</span> <span class="s2">"https://www.gob.mx/antimonopolio"</span><span class="p">)}</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">ficha</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
     <span class="n">h</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">()</span>
@@ -7929,6 +7932,24 @@ a.anchor-link {
 <td>0.45</td>
 </tr>
 <tr>
+<th>puntualidad</th>
+<th>AFAC, índice de puntualidad del AICM</th>
+<td>8</td>
+<td>0.95</td>
+</tr>
+<tr>
+<th>sec</th>
+<th>SEC, datos estructurados de Volaris</th>
+<td>1</td>
+<td>0.71</td>
+</tr>
+<tr>
+<th>slots</th>
+<th>AICM, horarios asignados</th>
+<td>1</td>
+<td>0.01</td>
+</tr>
+<tr>
 <th>t100</th>
 <th>BTS, T-100 internacional</th>
 <td>4</td>
@@ -7965,267 +7986,327 @@ a.anchor-link {
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style type="text/css">
 </style>
-<table id="T_5bdf3">
+<table id="T_2ec66">
 <thead>
 <tr>
-<th class="col_heading level0 col0" id="T_5bdf3_level0_col0">archivo</th>
-<th class="col_heading level0 col1" id="T_5bdf3_level0_col1">mb</th>
-<th class="col_heading level0 col2" id="T_5bdf3_level0_col2">consulta</th>
-<th class="col_heading level0 col3" id="T_5bdf3_level0_col3">sha256</th>
+<th class="col_heading level0 col0" id="T_2ec66_level0_col0">archivo</th>
+<th class="col_heading level0 col1" id="T_2ec66_level0_col1">mb</th>
+<th class="col_heading level0 col2" id="T_2ec66_level0_col2">consulta</th>
+<th class="col_heading level0 col3" id="T_2ec66_level0_col3">sha256</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="data row0 col0" id="T_5bdf3_row0_col0">afac/boletin-es-nov-2026-28122026.pdf</td>
-<td class="data row0 col1" id="T_5bdf3_row0_col1">1.550000</td>
-<td class="data row0 col2" id="T_5bdf3_row0_col2">2026-12-30</td>
-<td class="data row0 col3" id="T_5bdf3_row0_col3">a8f94bd47dce7552</td>
+<td class="data row0 col0" id="T_2ec66_row0_col0">afac/boletin-es-nov-2026-28122026.pdf</td>
+<td class="data row0 col1" id="T_2ec66_row0_col1">1.550000</td>
+<td class="data row0 col2" id="T_2ec66_row0_col2">2026-12-30</td>
+<td class="data row0 col3" id="T_2ec66_row0_col3">a8f94bd47dce7552</td>
 </tr>
 <tr>
-<td class="data row1 col0" id="T_5bdf3_row1_col0">afac/flota-reg-2026-3-trim-27102026.pdf</td>
-<td class="data row1 col1" id="T_5bdf3_row1_col1">0.750000</td>
-<td class="data row1 col2" id="T_5bdf3_row1_col2">2026-12-30</td>
-<td class="data row1 col3" id="T_5bdf3_row1_col3">500c2f219a8d83e7</td>
+<td class="data row1 col0" id="T_2ec66_row1_col0">afac/flota-reg-2026-3-trim-27102026.pdf</td>
+<td class="data row1 col1" id="T_2ec66_row1_col1">0.750000</td>
+<td class="data row1 col2" id="T_2ec66_row1_col2">2026-12-30</td>
+<td class="data row1 col3" id="T_2ec66_row1_col3">500c2f219a8d83e7</td>
 </tr>
 <tr>
-<td class="data row2 col0" id="T_5bdf3_row2_col0">afac/producto-aeropuertos-2006-2026-nov-28122026.xlsx</td>
-<td class="data row2 col1" id="T_5bdf3_row2_col1">0.710000</td>
-<td class="data row2 col2" id="T_5bdf3_row2_col2">2026-12-30</td>
-<td class="data row2 col3" id="T_5bdf3_row2_col3">e74c58017fbcf3fc</td>
+<td class="data row2 col0" id="T_2ec66_row2_col0">afac/producto-aeropuertos-2006-2026-nov-28122026.xlsx</td>
+<td class="data row2 col1" id="T_2ec66_row2_col1">0.710000</td>
+<td class="data row2 col2" id="T_2ec66_row2_col2">2026-12-30</td>
+<td class="data row2 col3" id="T_2ec66_row2_col3">e74c58017fbcf3fc</td>
 </tr>
 <tr>
-<td class="data row3 col0" id="T_5bdf3_row3_col0">afac/reanp-noviembre-2026-28122026.pdf</td>
-<td class="data row3 col1" id="T_5bdf3_row3_col1">1.000000</td>
-<td class="data row3 col2" id="T_5bdf3_row3_col2">2026-12-30</td>
-<td class="data row3 col3" id="T_5bdf3_row3_col3">1e00b8a8896a4e89</td>
+<td class="data row3 col0" id="T_2ec66_row3_col0">afac/reanp-noviembre-2026-28122026.pdf</td>
+<td class="data row3 col1" id="T_2ec66_row3_col1">1.000000</td>
+<td class="data row3 col2" id="T_2ec66_row3_col2">2026-12-30</td>
+<td class="data row3 col3" id="T_2ec66_row3_col3">1e00b8a8896a4e89</td>
 </tr>
 <tr>
-<td class="data row4 col0" id="T_5bdf3_row4_col0">afac/resumen-diciembre-2018-16042019.xlsx</td>
-<td class="data row4 col1" id="T_5bdf3_row4_col1">0.270000</td>
-<td class="data row4 col2" id="T_5bdf3_row4_col2">2026-12-30</td>
-<td class="data row4 col3" id="T_5bdf3_row4_col3">deeee027d0acfd88</td>
+<td class="data row4 col0" id="T_2ec66_row4_col0">afac/resumen-diciembre-2018-16042019.xlsx</td>
+<td class="data row4 col1" id="T_2ec66_row4_col1">0.270000</td>
+<td class="data row4 col2" id="T_2ec66_row4_col2">2026-12-30</td>
+<td class="data row4 col3" id="T_2ec66_row4_col3">deeee027d0acfd88</td>
 </tr>
 <tr>
-<td class="data row5 col0" id="T_5bdf3_row5_col0">afac/resumen-diciembre-2020-24052025.xlsx</td>
-<td class="data row5 col1" id="T_5bdf3_row5_col1">0.240000</td>
-<td class="data row5 col2" id="T_5bdf3_row5_col2">2026-12-30</td>
-<td class="data row5 col3" id="T_5bdf3_row5_col3">f24f95c78c3aabd0</td>
+<td class="data row5 col0" id="T_2ec66_row5_col0">afac/resumen-diciembre-2020-24052025.xlsx</td>
+<td class="data row5 col1" id="T_2ec66_row5_col1">0.240000</td>
+<td class="data row5 col2" id="T_2ec66_row5_col2">2026-12-30</td>
+<td class="data row5 col3" id="T_2ec66_row5_col3">f24f95c78c3aabd0</td>
 </tr>
 <tr>
-<td class="data row6 col0" id="T_5bdf3_row6_col0">afac/resumen-diciembre-2021-24052025.xlsx</td>
-<td class="data row6 col1" id="T_5bdf3_row6_col1">0.300000</td>
-<td class="data row6 col2" id="T_5bdf3_row6_col2">2026-12-30</td>
-<td class="data row6 col3" id="T_5bdf3_row6_col3">cdf969227e178ca5</td>
+<td class="data row6 col0" id="T_2ec66_row6_col0">afac/resumen-diciembre-2021-24052025.xlsx</td>
+<td class="data row6 col1" id="T_2ec66_row6_col1">0.300000</td>
+<td class="data row6 col2" id="T_2ec66_row6_col2">2026-12-30</td>
+<td class="data row6 col3" id="T_2ec66_row6_col3">cdf969227e178ca5</td>
 </tr>
 <tr>
-<td class="data row7 col0" id="T_5bdf3_row7_col0">afac/resumen-diciembre-2022-28012026.xlsx</td>
-<td class="data row7 col1" id="T_5bdf3_row7_col1">0.250000</td>
-<td class="data row7 col2" id="T_5bdf3_row7_col2">2026-12-30</td>
-<td class="data row7 col3" id="T_5bdf3_row7_col3">f9371d6543ce4e2c</td>
+<td class="data row7 col0" id="T_2ec66_row7_col0">afac/resumen-diciembre-2022-28012026.xlsx</td>
+<td class="data row7 col1" id="T_2ec66_row7_col1">0.250000</td>
+<td class="data row7 col2" id="T_2ec66_row7_col2">2026-12-30</td>
+<td class="data row7 col3" id="T_2ec66_row7_col3">f9371d6543ce4e2c</td>
 </tr>
 <tr>
-<td class="data row8 col0" id="T_5bdf3_row8_col0">afac/resumen-diciembre-2023-28012026.xlsx</td>
-<td class="data row8 col1" id="T_5bdf3_row8_col1">0.240000</td>
-<td class="data row8 col2" id="T_5bdf3_row8_col2">2026-12-30</td>
-<td class="data row8 col3" id="T_5bdf3_row8_col3">bdea314a74bfdc1d</td>
+<td class="data row8 col0" id="T_2ec66_row8_col0">afac/resumen-diciembre-2023-28012026.xlsx</td>
+<td class="data row8 col1" id="T_2ec66_row8_col1">0.240000</td>
+<td class="data row8 col2" id="T_2ec66_row8_col2">2026-12-30</td>
+<td class="data row8 col3" id="T_2ec66_row8_col3">bdea314a74bfdc1d</td>
 </tr>
 <tr>
-<td class="data row9 col0" id="T_5bdf3_row9_col0">afac/resumen-diciembre-2024-28012026.xlsx</td>
-<td class="data row9 col1" id="T_5bdf3_row9_col1">0.250000</td>
-<td class="data row9 col2" id="T_5bdf3_row9_col2">2026-12-30</td>
-<td class="data row9 col3" id="T_5bdf3_row9_col3">f8673c4902d8048a</td>
+<td class="data row9 col0" id="T_2ec66_row9_col0">afac/resumen-diciembre-2024-28012026.xlsx</td>
+<td class="data row9 col1" id="T_2ec66_row9_col1">0.250000</td>
+<td class="data row9 col2" id="T_2ec66_row9_col2">2026-12-30</td>
+<td class="data row9 col3" id="T_2ec66_row9_col3">f8673c4902d8048a</td>
 </tr>
 <tr>
-<td class="data row10 col0" id="T_5bdf3_row10_col0">afac/resumen-diciembre-2025-05022026h.xlsx</td>
-<td class="data row10 col1" id="T_5bdf3_row10_col1">0.280000</td>
-<td class="data row10 col2" id="T_5bdf3_row10_col2">2026-12-30</td>
-<td class="data row10 col3" id="T_5bdf3_row10_col3">8f73ef63b3384da6</td>
+<td class="data row10 col0" id="T_2ec66_row10_col0">afac/resumen-diciembre-2025-05022026h.xlsx</td>
+<td class="data row10 col1" id="T_2ec66_row10_col1">0.280000</td>
+<td class="data row10 col2" id="T_2ec66_row10_col2">2026-12-30</td>
+<td class="data row10 col3" id="T_2ec66_row10_col3">8f73ef63b3384da6</td>
 </tr>
 <tr>
-<td class="data row11 col0" id="T_5bdf3_row11_col0">afac/resumen-historico-dic-19.xlsx</td>
-<td class="data row11 col1" id="T_5bdf3_row11_col1">0.270000</td>
-<td class="data row11 col2" id="T_5bdf3_row11_col2">2026-12-30</td>
-<td class="data row11 col3" id="T_5bdf3_row11_col3">8afd8f813f397fb4</td>
+<td class="data row11 col0" id="T_2ec66_row11_col0">afac/resumen-historico-dic-19.xlsx</td>
+<td class="data row11 col1" id="T_2ec66_row11_col1">0.270000</td>
+<td class="data row11 col2" id="T_2ec66_row11_col2">2026-12-30</td>
+<td class="data row11 col3" id="T_2ec66_row11_col3">8afd8f813f397fb4</td>
 </tr>
 <tr>
-<td class="data row12 col0" id="T_5bdf3_row12_col0">afac/resumen-noviembre-2026-28122026.xlsx</td>
-<td class="data row12 col1" id="T_5bdf3_row12_col1">0.280000</td>
-<td class="data row12 col2" id="T_5bdf3_row12_col2">2026-12-30</td>
-<td class="data row12 col3" id="T_5bdf3_row12_col3">41e3742c4ac68601</td>
+<td class="data row12 col0" id="T_2ec66_row12_col0">afac/resumen-noviembre-2026-28122026.xlsx</td>
+<td class="data row12 col1" id="T_2ec66_row12_col1">0.280000</td>
+<td class="data row12 col2" id="T_2ec66_row12_col2">2026-12-30</td>
+<td class="data row12 col3" id="T_2ec66_row12_col3">41e3742c4ac68601</td>
 </tr>
 <tr>
-<td class="data row13 col0" id="T_5bdf3_row13_col0">afac/sase-diciembre-2020-24042025.xlsx</td>
-<td class="data row13 col1" id="T_5bdf3_row13_col1">0.560000</td>
-<td class="data row13 col2" id="T_5bdf3_row13_col2">2026-12-30</td>
-<td class="data row13 col3" id="T_5bdf3_row13_col3">d38bb64334fd26df</td>
+<td class="data row13 col0" id="T_2ec66_row13_col0">afac/sase-diciembre-2020-24042025.xlsx</td>
+<td class="data row13 col1" id="T_2ec66_row13_col1">0.560000</td>
+<td class="data row13 col2" id="T_2ec66_row13_col2">2026-12-30</td>
+<td class="data row13 col3" id="T_2ec66_row13_col3">d38bb64334fd26df</td>
 </tr>
 <tr>
-<td class="data row14 col0" id="T_5bdf3_row14_col0">afac/sase-diciembre-2021-24042025.xlsx</td>
-<td class="data row14 col1" id="T_5bdf3_row14_col1">0.650000</td>
-<td class="data row14 col2" id="T_5bdf3_row14_col2">2026-12-30</td>
-<td class="data row14 col3" id="T_5bdf3_row14_col3">a849f4f8a43569ea</td>
+<td class="data row14 col0" id="T_2ec66_row14_col0">afac/sase-diciembre-2021-24042025.xlsx</td>
+<td class="data row14 col1" id="T_2ec66_row14_col1">0.650000</td>
+<td class="data row14 col2" id="T_2ec66_row14_col2">2026-12-30</td>
+<td class="data row14 col3" id="T_2ec66_row14_col3">a849f4f8a43569ea</td>
 </tr>
 <tr>
-<td class="data row15 col0" id="T_5bdf3_row15_col0">afac/sase-diciembre-2022-28012026.xlsx</td>
-<td class="data row15 col1" id="T_5bdf3_row15_col1">0.670000</td>
-<td class="data row15 col2" id="T_5bdf3_row15_col2">2026-12-30</td>
-<td class="data row15 col3" id="T_5bdf3_row15_col3">3cf5012d1a6fb2e4</td>
+<td class="data row15 col0" id="T_2ec66_row15_col0">afac/sase-diciembre-2022-28012026.xlsx</td>
+<td class="data row15 col1" id="T_2ec66_row15_col1">0.670000</td>
+<td class="data row15 col2" id="T_2ec66_row15_col2">2026-12-30</td>
+<td class="data row15 col3" id="T_2ec66_row15_col3">3cf5012d1a6fb2e4</td>
 </tr>
 <tr>
-<td class="data row16 col0" id="T_5bdf3_row16_col0">afac/sase-diciembre-2023-28012026.xlsx</td>
-<td class="data row16 col1" id="T_5bdf3_row16_col1">0.670000</td>
-<td class="data row16 col2" id="T_5bdf3_row16_col2">2026-12-30</td>
-<td class="data row16 col3" id="T_5bdf3_row16_col3">8de3ce762eb51f3e</td>
+<td class="data row16 col0" id="T_2ec66_row16_col0">afac/sase-diciembre-2023-28012026.xlsx</td>
+<td class="data row16 col1" id="T_2ec66_row16_col1">0.670000</td>
+<td class="data row16 col2" id="T_2ec66_row16_col2">2026-12-30</td>
+<td class="data row16 col3" id="T_2ec66_row16_col3">8de3ce762eb51f3e</td>
 </tr>
 <tr>
-<td class="data row17 col0" id="T_5bdf3_row17_col0">afac/sase-diciembre-2024-28012026.xlsx</td>
-<td class="data row17 col1" id="T_5bdf3_row17_col1">0.680000</td>
-<td class="data row17 col2" id="T_5bdf3_row17_col2">2026-12-30</td>
-<td class="data row17 col3" id="T_5bdf3_row17_col3">2437c11150acf006</td>
+<td class="data row17 col0" id="T_2ec66_row17_col0">afac/sase-diciembre-2024-28012026.xlsx</td>
+<td class="data row17 col1" id="T_2ec66_row17_col1">0.680000</td>
+<td class="data row17 col2" id="T_2ec66_row17_col2">2026-12-30</td>
+<td class="data row17 col3" id="T_2ec66_row17_col3">2437c11150acf006</td>
 </tr>
 <tr>
-<td class="data row18 col0" id="T_5bdf3_row18_col0">afac/sase-diciembre-2025-05022026h.xlsx</td>
-<td class="data row18 col1" id="T_5bdf3_row18_col1">0.710000</td>
-<td class="data row18 col2" id="T_5bdf3_row18_col2">2026-12-30</td>
-<td class="data row18 col3" id="T_5bdf3_row18_col3">abc035a7d6768c90</td>
+<td class="data row18 col0" id="T_2ec66_row18_col0">afac/sase-diciembre-2025-05022026h.xlsx</td>
+<td class="data row18 col1" id="T_2ec66_row18_col1">0.710000</td>
+<td class="data row18 col2" id="T_2ec66_row18_col2">2026-12-30</td>
+<td class="data row18 col3" id="T_2ec66_row18_col3">abc035a7d6768c90</td>
 </tr>
 <tr>
-<td class="data row19 col0" id="T_5bdf3_row19_col0">afac/sase-historico-dic-2018.xlsx</td>
-<td class="data row19 col1" id="T_5bdf3_row19_col1">0.590000</td>
-<td class="data row19 col2" id="T_5bdf3_row19_col2">2026-12-30</td>
-<td class="data row19 col3" id="T_5bdf3_row19_col3">d9c7af66f574cbe9</td>
+<td class="data row19 col0" id="T_2ec66_row19_col0">afac/sase-historico-dic-2018.xlsx</td>
+<td class="data row19 col1" id="T_2ec66_row19_col1">0.590000</td>
+<td class="data row19 col2" id="T_2ec66_row19_col2">2026-12-30</td>
+<td class="data row19 col3" id="T_2ec66_row19_col3">d9c7af66f574cbe9</td>
 </tr>
 <tr>
-<td class="data row20 col0" id="T_5bdf3_row20_col0">afac/sase-historico-dic-2019.xlsx</td>
-<td class="data row20 col1" id="T_5bdf3_row20_col1">0.610000</td>
-<td class="data row20 col2" id="T_5bdf3_row20_col2">2026-12-30</td>
-<td class="data row20 col3" id="T_5bdf3_row20_col3">9d74494bd1dc116a</td>
+<td class="data row20 col0" id="T_2ec66_row20_col0">afac/sase-historico-dic-2019.xlsx</td>
+<td class="data row20 col1" id="T_2ec66_row20_col1">0.610000</td>
+<td class="data row20 col2" id="T_2ec66_row20_col2">2026-12-30</td>
+<td class="data row20 col3" id="T_2ec66_row20_col3">9d74494bd1dc116a</td>
 </tr>
 <tr>
-<td class="data row21 col0" id="T_5bdf3_row21_col0">afac/sase-noviembre-2026-28122026.xlsx</td>
-<td class="data row21 col1" id="T_5bdf3_row21_col1">0.710000</td>
-<td class="data row21 col2" id="T_5bdf3_row21_col2">2026-12-30</td>
-<td class="data row21 col3" id="T_5bdf3_row21_col3">a4dd8abc69b28406</td>
+<td class="data row21 col0" id="T_2ec66_row21_col0">afac/sase-noviembre-2026-28122026.xlsx</td>
+<td class="data row21 col1" id="T_2ec66_row21_col1">0.710000</td>
+<td class="data row21 col2" id="T_2ec66_row21_col2">2026-12-30</td>
+<td class="data row21 col3" id="T_2ec66_row21_col3">a4dd8abc69b28406</td>
 </tr>
 <tr>
-<td class="data row22 col0" id="T_5bdf3_row22_col0">cna/nota-tecnica-CNT-181-2025.pdf</td>
-<td class="data row22 col1" id="T_5bdf3_row22_col1">0.140000</td>
-<td class="data row22 col2" id="T_5bdf3_row22_col2">2026-12-30</td>
-<td class="data row22 col3" id="T_5bdf3_row22_col3">73baa173c234c47a</td>
+<td class="data row22 col0" id="T_2ec66_row22_col0">cna/nota-tecnica-CNT-181-2025.pdf</td>
+<td class="data row22 col1" id="T_2ec66_row22_col1">0.140000</td>
+<td class="data row22 col2" id="T_2ec66_row22_col2">2026-12-30</td>
+<td class="data row22 col3" id="T_2ec66_row22_col3">73baa173c234c47a</td>
 </tr>
 <tr>
-<td class="data row23 col0" id="T_5bdf3_row23_col0">enigh/enigh2016_concentradohogar.zip</td>
-<td class="data row23 col1" id="T_5bdf3_row23_col1">10.270000</td>
-<td class="data row23 col2" id="T_5bdf3_row23_col2">2026-12-30</td>
-<td class="data row23 col3" id="T_5bdf3_row23_col3">0650fa3a84b0ac32</td>
+<td class="data row23 col0" id="T_2ec66_row23_col0">enigh/enigh2016_concentradohogar.zip</td>
+<td class="data row23 col1" id="T_2ec66_row23_col1">10.270000</td>
+<td class="data row23 col2" id="T_2ec66_row23_col2">2026-12-30</td>
+<td class="data row23 col3" id="T_2ec66_row23_col3">0650fa3a84b0ac32</td>
 </tr>
 <tr>
-<td class="data row24 col0" id="T_5bdf3_row24_col0">enigh/enigh2016_gastoshogar.zip</td>
-<td class="data row24 col1" id="T_5bdf3_row24_col1">38.570000</td>
-<td class="data row24 col2" id="T_5bdf3_row24_col2">2026-12-30</td>
-<td class="data row24 col3" id="T_5bdf3_row24_col3">e5d0487326c356d9</td>
+<td class="data row24 col0" id="T_2ec66_row24_col0">enigh/enigh2016_gastoshogar.zip</td>
+<td class="data row24 col1" id="T_2ec66_row24_col1">38.570000</td>
+<td class="data row24 col2" id="T_2ec66_row24_col2">2026-12-30</td>
+<td class="data row24 col3" id="T_2ec66_row24_col3">e5d0487326c356d9</td>
 </tr>
 <tr>
-<td class="data row25 col0" id="T_5bdf3_row25_col0">enigh/enigh2018_concentradohogar.zip</td>
-<td class="data row25 col1" id="T_5bdf3_row25_col1">10.830000</td>
-<td class="data row25 col2" id="T_5bdf3_row25_col2">2026-12-30</td>
-<td class="data row25 col3" id="T_5bdf3_row25_col3">9a27070bfd2f136f</td>
+<td class="data row25 col0" id="T_2ec66_row25_col0">enigh/enigh2018_concentradohogar.zip</td>
+<td class="data row25 col1" id="T_2ec66_row25_col1">10.830000</td>
+<td class="data row25 col2" id="T_2ec66_row25_col2">2026-12-30</td>
+<td class="data row25 col3" id="T_2ec66_row25_col3">9a27070bfd2f136f</td>
 </tr>
 <tr>
-<td class="data row26 col0" id="T_5bdf3_row26_col0">enigh/enigh2018_gastoshogar.zip</td>
-<td class="data row26 col1" id="T_5bdf3_row26_col1">36.260000</td>
-<td class="data row26 col2" id="T_5bdf3_row26_col2">2026-12-30</td>
-<td class="data row26 col3" id="T_5bdf3_row26_col3">b2ac3c59a966006c</td>
+<td class="data row26 col0" id="T_2ec66_row26_col0">enigh/enigh2018_gastoshogar.zip</td>
+<td class="data row26 col1" id="T_2ec66_row26_col1">36.260000</td>
+<td class="data row26 col2" id="T_2ec66_row26_col2">2026-12-30</td>
+<td class="data row26 col3" id="T_2ec66_row26_col3">b2ac3c59a966006c</td>
 </tr>
 <tr>
-<td class="data row27 col0" id="T_5bdf3_row27_col0">enigh/enigh2020_concentradohogar.zip</td>
-<td class="data row27 col1" id="T_5bdf3_row27_col1">12.080000</td>
-<td class="data row27 col2" id="T_5bdf3_row27_col2">2026-12-30</td>
-<td class="data row27 col3" id="T_5bdf3_row27_col3">3f26378f02fa73a5</td>
+<td class="data row27 col0" id="T_2ec66_row27_col0">enigh/enigh2020_concentradohogar.zip</td>
+<td class="data row27 col1" id="T_2ec66_row27_col1">12.080000</td>
+<td class="data row27 col2" id="T_2ec66_row27_col2">2026-12-30</td>
+<td class="data row27 col3" id="T_2ec66_row27_col3">3f26378f02fa73a5</td>
 </tr>
 <tr>
-<td class="data row28 col0" id="T_5bdf3_row28_col0">enigh/enigh2020_gastoshogar.zip</td>
-<td class="data row28 col1" id="T_5bdf3_row28_col1">41.070000</td>
-<td class="data row28 col2" id="T_5bdf3_row28_col2">2026-12-30</td>
-<td class="data row28 col3" id="T_5bdf3_row28_col3">aab16981f7d119d2</td>
+<td class="data row28 col0" id="T_2ec66_row28_col0">enigh/enigh2020_gastoshogar.zip</td>
+<td class="data row28 col1" id="T_2ec66_row28_col1">41.070000</td>
+<td class="data row28 col2" id="T_2ec66_row28_col2">2026-12-30</td>
+<td class="data row28 col3" id="T_2ec66_row28_col3">aab16981f7d119d2</td>
 </tr>
 <tr>
-<td class="data row29 col0" id="T_5bdf3_row29_col0">enigh/enigh2022_concentradohogar.zip</td>
-<td class="data row29 col1" id="T_5bdf3_row29_col1">12.540000</td>
-<td class="data row29 col2" id="T_5bdf3_row29_col2">2026-12-30</td>
-<td class="data row29 col3" id="T_5bdf3_row29_col3">d59914233c4fbac3</td>
+<td class="data row29 col0" id="T_2ec66_row29_col0">enigh/enigh2022_concentradohogar.zip</td>
+<td class="data row29 col1" id="T_2ec66_row29_col1">12.540000</td>
+<td class="data row29 col2" id="T_2ec66_row29_col2">2026-12-30</td>
+<td class="data row29 col3" id="T_2ec66_row29_col3">d59914233c4fbac3</td>
 </tr>
 <tr>
-<td class="data row30 col0" id="T_5bdf3_row30_col0">enigh/enigh2022_gastoshogar.zip</td>
-<td class="data row30 col1" id="T_5bdf3_row30_col1">49.230000</td>
-<td class="data row30 col2" id="T_5bdf3_row30_col2">2026-12-30</td>
-<td class="data row30 col3" id="T_5bdf3_row30_col3">545c0c869e404887</td>
+<td class="data row30 col0" id="T_2ec66_row30_col0">enigh/enigh2022_gastoshogar.zip</td>
+<td class="data row30 col1" id="T_2ec66_row30_col1">49.230000</td>
+<td class="data row30 col2" id="T_2ec66_row30_col2">2026-12-30</td>
+<td class="data row30 col3" id="T_2ec66_row30_col3">545c0c869e404887</td>
 </tr>
 <tr>
-<td class="data row31 col0" id="T_5bdf3_row31_col0">enigh/enigh2024_concentradohogar.zip</td>
-<td class="data row31 col1" id="T_5bdf3_row31_col1">13.170000</td>
-<td class="data row31 col2" id="T_5bdf3_row31_col2">2026-12-30</td>
-<td class="data row31 col3" id="T_5bdf3_row31_col3">f5a36e6703ff9d0f</td>
+<td class="data row31 col0" id="T_2ec66_row31_col0">enigh/enigh2024_concentradohogar.zip</td>
+<td class="data row31 col1" id="T_2ec66_row31_col1">13.170000</td>
+<td class="data row31 col2" id="T_2ec66_row31_col2">2026-12-30</td>
+<td class="data row31 col3" id="T_2ec66_row31_col3">f5a36e6703ff9d0f</td>
 </tr>
 <tr>
-<td class="data row32 col0" id="T_5bdf3_row32_col0">enigh/enigh2024_gastoshogar.zip</td>
-<td class="data row32 col1" id="T_5bdf3_row32_col1">54.390000</td>
-<td class="data row32 col2" id="T_5bdf3_row32_col2">2026-12-30</td>
-<td class="data row32 col3" id="T_5bdf3_row32_col3">74a1b9466764e2df</td>
+<td class="data row32 col0" id="T_2ec66_row32_col0">enigh/enigh2024_gastoshogar.zip</td>
+<td class="data row32 col1" id="T_2ec66_row32_col1">54.390000</td>
+<td class="data row32 col2" id="T_2ec66_row32_col2">2026-12-30</td>
+<td class="data row32 col3" id="T_2ec66_row32_col3">74a1b9466764e2df</td>
 </tr>
 <tr>
-<td class="data row33 col0" id="T_5bdf3_row33_col0">geo/airports.csv</td>
-<td class="data row33 col1" id="T_5bdf3_row33_col1">12.800000</td>
-<td class="data row33 col2" id="T_5bdf3_row33_col2">2026-12-30</td>
-<td class="data row33 col3" id="T_5bdf3_row33_col3">23576b3d9fd9b5de</td>
+<td class="data row33 col0" id="T_2ec66_row33_col0">geo/airports.csv</td>
+<td class="data row33 col1" id="T_2ec66_row33_col1">12.800000</td>
+<td class="data row33 col2" id="T_2ec66_row33_col2">2026-12-30</td>
+<td class="data row33 col3" id="T_2ec66_row33_col3">23576b3d9fd9b5de</td>
 </tr>
 <tr>
-<td class="data row34 col0" id="T_5bdf3_row34_col0">geo/ne50.geojson</td>
-<td class="data row34 col1" id="T_5bdf3_row34_col1">3.080000</td>
-<td class="data row34 col2" id="T_5bdf3_row34_col2">2026-12-30</td>
-<td class="data row34 col3" id="T_5bdf3_row34_col3">3e458fc036ad0a66</td>
+<td class="data row34 col0" id="T_2ec66_row34_col0">geo/ne50.geojson</td>
+<td class="data row34 col1" id="T_2ec66_row34_col1">3.080000</td>
+<td class="data row34 col2" id="T_2ec66_row34_col2">2026-12-30</td>
+<td class="data row34 col3" id="T_2ec66_row34_col3">3e458fc036ad0a66</td>
 </tr>
 <tr>
-<td class="data row35 col0" id="T_5bdf3_row35_col0">inpc/inegi_mensual_ciudades.csv</td>
-<td class="data row35 col1" id="T_5bdf3_row35_col1">0.420000</td>
-<td class="data row35 col2" id="T_5bdf3_row35_col2">2026-12-30</td>
-<td class="data row35 col3" id="T_5bdf3_row35_col3">b4d532a8960b3a44</td>
+<td class="data row35 col0" id="T_2ec66_row35_col0">inpc/inegi_mensual_ciudades.csv</td>
+<td class="data row35 col1" id="T_2ec66_row35_col1">0.420000</td>
+<td class="data row35 col2" id="T_2ec66_row35_col2">2026-12-30</td>
+<td class="data row35 col3" id="T_2ec66_row35_col3">e18a4c1a35768d8f</td>
 </tr>
 <tr>
-<td class="data row36 col0" id="T_5bdf3_row36_col0">inpc/inegi_mensual_nacional.csv</td>
-<td class="data row36 col1" id="T_5bdf3_row36_col1">0.010000</td>
-<td class="data row36 col2" id="T_5bdf3_row36_col2">2026-12-30</td>
-<td class="data row36 col3" id="T_5bdf3_row36_col3">5651dff9e923fe91</td>
+<td class="data row36 col0" id="T_2ec66_row36_col0">inpc/inegi_mensual_nacional.csv</td>
+<td class="data row36 col1" id="T_2ec66_row36_col1">0.010000</td>
+<td class="data row36 col2" id="T_2ec66_row36_col2">2026-12-30</td>
+<td class="data row36 col3" id="T_2ec66_row36_col3">a2ccc6d0cd8d5ba0</td>
 </tr>
 <tr>
-<td class="data row37 col0" id="T_5bdf3_row37_col0">inpc/inegi_quincenal_nacional.csv</td>
-<td class="data row37 col1" id="T_5bdf3_row37_col1">0.020000</td>
-<td class="data row37 col2" id="T_5bdf3_row37_col2">2026-12-30</td>
-<td class="data row37 col3" id="T_5bdf3_row37_col3">a55e427f8b9584c9</td>
+<td class="data row37 col0" id="T_2ec66_row37_col0">inpc/inegi_quincenal_nacional.csv</td>
+<td class="data row37 col1" id="T_2ec66_row37_col1">0.020000</td>
+<td class="data row37 col2" id="T_2ec66_row37_col2">2026-12-30</td>
+<td class="data row37 col3" id="T_2ec66_row37_col3">6d3ea70ca4e03fa8</td>
 </tr>
 <tr>
-<td class="data row38 col0" id="T_5bdf3_row38_col0">t100/t100_2019.csv</td>
-<td class="data row38 col1" id="T_5bdf3_row38_col1">11.840000</td>
-<td class="data row38 col2" id="T_5bdf3_row38_col2">2026-12-30</td>
-<td class="data row38 col3" id="T_5bdf3_row38_col3">b3dbf8dbe7691275</td>
+<td class="data row38 col0" id="T_2ec66_row38_col0">puntualidad/aicm-2018.xlsx</td>
+<td class="data row38 col1" id="T_2ec66_row38_col1">0.130000</td>
+<td class="data row38 col2" id="T_2ec66_row38_col2">2026-12-30</td>
+<td class="data row38 col3" id="T_2ec66_row38_col3">431e1396be239f12</td>
 </tr>
 <tr>
-<td class="data row39 col0" id="T_5bdf3_row39_col0">t100/t100_2024.csv</td>
-<td class="data row39 col1" id="T_5bdf3_row39_col1">13.900000</td>
-<td class="data row39 col2" id="T_5bdf3_row39_col2">2026-12-30</td>
-<td class="data row39 col3" id="T_5bdf3_row39_col3">d6afcca37c053e57</td>
+<td class="data row39 col0" id="T_2ec66_row39_col0">puntualidad/aicm-2019.xlsx</td>
+<td class="data row39 col1" id="T_2ec66_row39_col1">0.120000</td>
+<td class="data row39 col2" id="T_2ec66_row39_col2">2026-12-30</td>
+<td class="data row39 col3" id="T_2ec66_row39_col3">fc6280bf88ca63c5</td>
 </tr>
 <tr>
-<td class="data row40 col0" id="T_5bdf3_row40_col0">t100/t100_2025.csv</td>
-<td class="data row40 col1" id="T_5bdf3_row40_col1">14.380000</td>
-<td class="data row40 col2" id="T_5bdf3_row40_col2">2026-12-30</td>
-<td class="data row40 col3" id="T_5bdf3_row40_col3">864633ee00308c00</td>
+<td class="data row40 col0" id="T_2ec66_row40_col0">puntualidad/aicm-2020.xlsx</td>
+<td class="data row40 col1" id="T_2ec66_row40_col1">0.110000</td>
+<td class="data row40 col2" id="T_2ec66_row40_col2">2026-12-30</td>
+<td class="data row40 col3" id="T_2ec66_row40_col3">39fb6523685e8059</td>
 </tr>
 <tr>
-<td class="data row41 col0" id="T_5bdf3_row41_col0">t100/t100_2026.csv</td>
-<td class="data row41 col1" id="T_5bdf3_row41_col1">10.560000</td>
-<td class="data row41 col2" id="T_5bdf3_row41_col2">2026-12-30</td>
-<td class="data row41 col3" id="T_5bdf3_row41_col3">e156dcaa6d7ca45c</td>
+<td class="data row41 col0" id="T_2ec66_row41_col0">puntualidad/aicm-2021.xlsx</td>
+<td class="data row41 col1" id="T_2ec66_row41_col1">0.120000</td>
+<td class="data row41 col2" id="T_2ec66_row41_col2">2026-12-30</td>
+<td class="data row41 col3" id="T_2ec66_row41_col3">d546cecdb362b48c</td>
+</tr>
+<tr>
+<td class="data row42 col0" id="T_2ec66_row42_col0">puntualidad/aicm-2022.xlsx</td>
+<td class="data row42 col1" id="T_2ec66_row42_col1">0.120000</td>
+<td class="data row42 col2" id="T_2ec66_row42_col2">2026-12-30</td>
+<td class="data row42 col3" id="T_2ec66_row42_col3">91a70897a9e8e9af</td>
+</tr>
+<tr>
+<td class="data row43 col0" id="T_2ec66_row43_col0">puntualidad/aicm-2023.xlsx</td>
+<td class="data row43 col1" id="T_2ec66_row43_col1">0.120000</td>
+<td class="data row43 col2" id="T_2ec66_row43_col2">2026-12-30</td>
+<td class="data row43 col3" id="T_2ec66_row43_col3">ba5713740f0bfd1e</td>
+</tr>
+<tr>
+<td class="data row44 col0" id="T_2ec66_row44_col0">puntualidad/aicm-2024.xlsx</td>
+<td class="data row44 col1" id="T_2ec66_row44_col1">0.120000</td>
+<td class="data row44 col2" id="T_2ec66_row44_col2">2026-12-30</td>
+<td class="data row44 col3" id="T_2ec66_row44_col3">9c57ac7f5b73696e</td>
+</tr>
+<tr>
+<td class="data row45 col0" id="T_2ec66_row45_col0">puntualidad/aicm-2025.xlsx</td>
+<td class="data row45 col1" id="T_2ec66_row45_col1">0.110000</td>
+<td class="data row45 col2" id="T_2ec66_row45_col2">2026-12-30</td>
+<td class="data row45 col3" id="T_2ec66_row45_col3">c023a4cd16009968</td>
+</tr>
+<tr>
+<td class="data row46 col0" id="T_2ec66_row46_col0">sec/volaris.json</td>
+<td class="data row46 col1" id="T_2ec66_row46_col1">0.710000</td>
+<td class="data row46 col2" id="T_2ec66_row46_col2">2026-12-30</td>
+<td class="data row46 col3" id="T_2ec66_row46_col3">946289c59f17e8fc</td>
+</tr>
+<tr>
+<td class="data row47 col0" id="T_2ec66_row47_col0">slots/semanas.csv</td>
+<td class="data row47 col1" id="T_2ec66_row47_col1">0.010000</td>
+<td class="data row47 col2" id="T_2ec66_row47_col2">2026-12-30</td>
+<td class="data row47 col3" id="T_2ec66_row47_col3">70191992cc425804</td>
+</tr>
+<tr>
+<td class="data row48 col0" id="T_2ec66_row48_col0">t100/t100_2019.csv</td>
+<td class="data row48 col1" id="T_2ec66_row48_col1">11.840000</td>
+<td class="data row48 col2" id="T_2ec66_row48_col2">2026-12-30</td>
+<td class="data row48 col3" id="T_2ec66_row48_col3">b3dbf8dbe7691275</td>
+</tr>
+<tr>
+<td class="data row49 col0" id="T_2ec66_row49_col0">t100/t100_2024.csv</td>
+<td class="data row49 col1" id="T_2ec66_row49_col1">13.900000</td>
+<td class="data row49 col2" id="T_2ec66_row49_col2">2026-12-30</td>
+<td class="data row49 col3" id="T_2ec66_row49_col3">d6afcca37c053e57</td>
+</tr>
+<tr>
+<td class="data row50 col0" id="T_2ec66_row50_col0">t100/t100_2025.csv</td>
+<td class="data row50 col1" id="T_2ec66_row50_col1">14.380000</td>
+<td class="data row50 col2" id="T_2ec66_row50_col2">2026-12-30</td>
+<td class="data row50 col3" id="T_2ec66_row50_col3">864633ee00308c00</td>
+</tr>
+<tr>
+<td class="data row51 col0" id="T_2ec66_row51_col0">t100/t100_2026.csv</td>
+<td class="data row51 col1" id="T_2ec66_row51_col1">10.560000</td>
+<td class="data row51 col2" id="T_2ec66_row51_col2">2026-12-30</td>
+<td class="data row51 col3" id="T_2ec66_row51_col3">e156dcaa6d7ca45c</td>
 </tr>
 </tbody>
 </table>

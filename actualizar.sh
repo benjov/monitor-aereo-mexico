@@ -8,6 +8,7 @@ if [ "$1" != "--sin-descarga" ]; then
   (cd etl && ../.venv/bin/python descarga.py) & a=$!
   (cd etl && ../.venv/bin/python presencia.py) & b=$!
   (cd etl && ../.venv/bin/python inpc.py) & c=$!
-  wait $a; wait $b; wait $c
+  (cd etl && ../.venv/bin/python operacion.py) & d=$!
+  wait $a; wait $b; wait $c; wait $d
 fi
 .venv/bin/python -W ignore ejecutar.py

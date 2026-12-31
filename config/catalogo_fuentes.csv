@@ -1,18 +1,19 @@
 fuente,aporta,estado,nota,url
-AFAC estadística operativa,"Pasajeros, vuelos y carga por aerolínea, ruta y aeropuerto",Integrada,"Sin cruce aerolínea por ruta doméstica",https://www.gob.mx/afac/acciones-y-programas/estadisticas-280404
-AFAC reporte extraordinario,"Asientos-kilómetro, ocupación y flota por aerolínea",Integrada,"PDF con gráficas",https://www.gob.mx/afac/acciones-y-programas/reporte-extraordinario-aerolineas-nacionales-de-pasajeros-280534
-BTS T-100 internacional,"Pasajeros y asientos por aerolínea y ruta con EE. UU.",Integrada,"Rezago de tres meses",https://www.transtats.bts.gov/
+AFAC estadística operativa,"Pasajeros, vuelos y carga por aerolínea, ruta y aeropuerto",Integrada,Sin cruce aerolínea por ruta doméstica,https://www.gob.mx/afac/acciones-y-programas/estadisticas-280404
+AFAC reporte extraordinario,"Asientos-kilómetro, ocupación y flota por aerolínea",Integrada,PDF con gráficas,https://www.gob.mx/afac/acciones-y-programas/reporte-extraordinario-aerolineas-nacionales-de-pasajeros-280534
+BTS T-100 internacional,Pasajeros y asientos por aerolínea y ruta con EE. UU.,Integrada,Rezago de tres meses,https://www.transtats.bts.gov/
 INEGI INPC,"Precio del transporte aéreo: nacional, quincenal y 55 ciudades",Integrada,"Descarga automática, sin clave",https://www.inegi.org.mx/app/indicesdeprecios/
-INEGI ENIGH 2016 a 2024,"Hogares que vuelan y su gasto, por ingreso",Integrada,"2024 separa vuelos nacionales de internacionales",https://www.inegi.org.mx/programas/enigh/nc/2024/
-Wikipedia listas de destinos,"Qué aerolínea vuela cada ruta",Integrada,"Presencia, no participación",https://en.wikipedia.org/
-AFAC índice de puntualidad,"Demoras por aeropuerto y causa",Viable,"Página localizada; falta escribir el lector",https://www.gob.mx/afac/acciones-y-programas/demoras-indice-de-puntualidad-280425
-AICM horarios asignados,"Ocupación de horarios por hora y día",Viable,"Agregado, sin aerolínea; mide saturación",https://www.aicm.com.mx/aicm/negocios/slots
-Datos abiertos AICM y Grupo Marina,"Operación mensual por aeropuerto",Viable,"El servidor rechazó la descarga automática",https://www.datos.gob.mx/
-IMT MONITOREAA,"Variables económicas y operativas mensuales de la aviación",Viable,"El servidor rechazó la descarga automática",https://www.datos.gob.mx/
-Profeco políticas de compensación,"Políticas por aerolínea desde 2019",Viable,"Útil para calidad del servicio",https://www.datos.gob.mx/
-Captura propia de tarifas,"Tarifa y equipaje por ruta y anticipación",Por construir,"Debe empezar antes del cierre; revisar términos de uso de cada sitio",
-Solicitud de transparencia a AFAC,"Pasajeros y asientos por aerolínea y ruta doméstica",Por solicitar,"Es el hueco más importante",https://www.plataformadetransparencia.org.mx/
-Reportes trimestrales de emisoras,"Ingreso por pasajero, costo por asiento y plantilla",Viable,"Volaris, GAP, ASUR y OMA son públicas",https://ir.volaris.com/
-OpenSky Network,"Vuelos observados por aerolínea y ruta",Requiere convenio,"El histórico exige acceso de investigación",https://opensky-network.org/
-OAG o Cirium,"Itinerarios y asientos programados por aerolínea y ruta",De pago,"Resolvería el cruce aerolínea por ruta",https://www.oag.com/
-ATPCO o Infare,"Tarifas históricas por ruta",De pago,"Permitiría una línea base retroactiva",https://www.infare.com/
+INEGI ENIGH 2016 a 2024,"Hogares que vuelan y su gasto, por ingreso",Integrada,2024 separa vuelos nacionales de internacionales,https://www.inegi.org.mx/programas/enigh/nc/2024/
+Wikipedia listas de destinos,Qué aerolínea vuela cada ruta,Integrada,"Presencia, no participación",https://en.wikipedia.org/
+AFAC índice de puntualidad,Demoras por aerolínea en el AICM y su causa,Integrada,Solo AICM; AFAC no publica después de junio de 2025,https://www.gob.mx/afac/acciones-y-programas/aeropuerto-internacional-de-la-ciudad-de-mexico-aicm-280442
+AICM horarios asignados,Ocupación de horarios por hora y día,Integrada,Cuatro semanas hacia adelante; sin aerolínea,https://www.aicm.com.mx/aicm/negocios/slots
+"Volaris, informe anual ante la SEC","Ingresos, combustible y margen",Integrada,Los datos estructurados llegan a 2024; Viva no reporta ahí,https://data.sec.gov/api/xbrl/companyfacts/CIK0001520504.json
+Datos abiertos AICM y Grupo Marina,Operación mensual por aeropuerto,Descarga manual,El sitio rechaza la descarga automática; hay que bajarlo desde el navegador,https://www.datos.gob.mx/
+IMT MONITOREAA,Variables económicas y operativas mensuales de la aviación,Descarga manual,El sitio rechaza la descarga automática; hay que bajarlo desde el navegador,https://www.datos.gob.mx/
+Profeco políticas de compensación,Políticas por aerolínea desde 2019,Descarga manual,El sitio rechaza la descarga automática; hay que bajarlo desde el navegador,https://www.datos.gob.mx/
+Reportes trimestrales de emisoras,"Ingreso por pasajero y costo por asiento, cada trimestre",Viable,"Son PDF; Volaris, GAP, ASUR y OMA son públicas",https://ir.volaris.com/
+Captura propia de tarifas,Tarifa y equipaje por ruta y anticipación,Por construir,Debe empezar antes del cierre; revisar términos de uso de cada sitio,
+Solicitud de transparencia a AFAC,Pasajeros y asientos por aerolínea y ruta doméstica,Por solicitar,Es el hueco más importante,https://www.plataformadetransparencia.org.mx/
+OpenSky Network,Vuelos observados por aerolínea y ruta,Requiere convenio,El histórico exige acceso de investigación,https://opensky-network.org/
+OAG o Cirium,Itinerarios y asientos programados por aerolínea y ruta,De pago,Resolvería el cruce aerolínea por ruta,https://www.oag.com/
+ATPCO o Infare,Tarifas históricas por ruta,De pago,Permitiría una línea base retroactiva,https://www.infare.com/
