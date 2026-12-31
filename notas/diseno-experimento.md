@@ -8,8 +8,11 @@
 |---|---|---|
 | Tratadas | Vuelan ambas, sin otro rival identificado | Pierden al único competidor |
 | Tratadas con rival | Vuelan ambas y otra aerolínea | Efecto esperado menor |
+| Tratadas a EE. UU. | Coinciden ambas en rutas México–EE. UU. | El T-100 da pasajeros por aerolínea: la exposición se mide con cuotas, no con presencia |
 | Rival potencial | Vuela solo una de las dos | En Brasil y EE. UU. también subieron las tarifas |
 | Control | Ninguna de las dos (son pocas; sumar rutas México–EE. UU.) | Puede contaminarse si los rivales siguen el precio |
+
+**Rutas a EE. UU., aparte.** Tienen otros rivales, otra demanda y otro rezago de datos. Se estiman por separado y no se mezclan con las nacionales.
 
 **Fechas por separado.** Notificación (19 dic 2025), resolución, aceptación y cierre. La oferta puede ajustarse antes del cierre.
 

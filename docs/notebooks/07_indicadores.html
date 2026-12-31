@@ -8869,6 +8869,7 @@ a.anchor-link {
     <span class="n">h</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="p">(</span><span class="n">sh</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">sh</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"VB"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">sh</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Y4"</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span> <span class="n">dl</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">v</span><span class="o">*</span><span class="n">y</span><span class="p">;</span> <span class="n">top</span> <span class="o">=</span> <span class="n">sh</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
     <span class="n">X</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">mx</span><span class="o">=</span><span class="n">m</span><span class="p">,</span> <span class="n">us</span><span class="o">=</span><span class="n">us</span><span class="p">,</span> <span class="n">ciudad</span><span class="o">=</span><span class="n">ciudad</span><span class="p">[</span><span class="n">us</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="n">pax</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">tot</span><span class="p">),</span> <span class="n">v</span><span class="o">=</span><span class="n">var</span><span class="p">(</span><span class="n">tot</span><span class="p">,</span> <span class="n">s0</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="n">us</span><span class="p">),</span> <span class="mi">0</span><span class="p">))</span> <span class="k">if</span> <span class="n">s0</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="n">us</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">5000</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">h</span><span class="p">),</span> <span class="n">d</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">dl</span><span class="p">),</span> <span class="n">vb</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">y4</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">top</span><span class="o">=</span><span class="p">[[</span><span class="n">c</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">))]</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">top</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">]))</span>
 <span class="n">X</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="s2">"d"</span><span class="p">]</span> <span class="k">if</span> <span class="n">x</span><span class="p">[</span><span class="s2">"vb"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">x</span><span class="p">[</span><span class="s2">"y4"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="s2">"pax"</span><span class="p">]));</span> <span class="n">J</span><span class="p">[</span><span class="s2">"eeuu"</span><span class="p">]</span> <span class="o">=</span> <span class="n">X</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">X</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="s2">"k"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"otras"</span> <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"vb"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">"y4"</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">"ambas"</span> <span class="k">if</span> <span class="n">x</span><span class="p">[</span><span class="s2">"vb"</span><span class="p">]</span><span class="o">+</span><span class="n">x</span><span class="p">[</span><span class="s2">"y4"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">95</span> <span class="k">else</span> <span class="s2">"ambas_rival"</span>   <span class="c1"># 95% o más: compiten casi solo entre ellas</span>
 <span class="n">ov</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">X</span> <span class="k">if</span> <span class="n">x</span><span class="p">[</span><span class="s2">"vb"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">x</span><span class="p">[</span><span class="s2">"y4"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">];</span> <span class="n">J</span><span class="p">[</span><span class="s2">"eeuu_res"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">ov</span><span class="p">),</span> <span class="n">pct</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mi">100</span><span class="o">*</span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"pax"</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">ov</span><span class="p">)</span><span class="o">/</span><span class="n">TT</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">total</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">TT</span><span class="p">),</span> <span class="n">pct_vb</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mi">100</span><span class="o">*</span><span class="n">s</span><span class="p">[</span><span class="s2">"VB"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">/</span><span class="n">TT</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">pct_y4</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mi">100</span><span class="o">*</span><span class="n">s</span><span class="p">[</span><span class="s2">"Y4"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">/</span><span class="n">TT</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">var</span><span class="o">=</span><span class="n">var</span><span class="p">(</span><span class="n">TT</span><span class="p">,</span> <span class="n">s0</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
 <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">X</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">x</span><span class="p">[</span><span class="s2">"mx"</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">J</span><span class="p">[</span><span class="s2">"nombres"</span><span class="p">]:</span> <span class="n">J</span><span class="p">[</span><span class="s2">"nombres"</span><span class="p">][</span><span class="n">x</span><span class="p">[</span><span class="s2">"mx"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">nom</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"mx"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">"mx"</span><span class="p">])</span>
@@ -8937,6 +8938,7 @@ a.anchor-link {
 <th>vb</th>
 <th>y4</th>
 <th>top</th>
+<th>k</th>
 </tr>
 </thead>
 <tbody>
@@ -8952,6 +8954,7 @@ a.anchor-link {
 <td>75.30</td>
 <td>24.10</td>
 <td>[[VB, 75], [Y4, 24]]</td>
+<td>ambas</td>
 </tr>
 <tr>
 <th>1</th>
@@ -8965,6 +8968,7 @@ a.anchor-link {
 <td>32.20</td>
 <td>55.30</td>
 <td>[[Y4, 55], [VB, 32], [AM, 11]]</td>
+<td>ambas_rival</td>
 </tr>
 <tr>
 <th>2</th>
@@ -8978,6 +8982,7 @@ a.anchor-link {
 <td>18.50</td>
 <td>80.20</td>
 <td>[[Y4, 80], [VB, 18], [AM, 1]]</td>
+<td>ambas</td>
 </tr>
 <tr>
 <th>3</th>
@@ -8991,6 +8996,7 @@ a.anchor-link {
 <td>37.10</td>
 <td>36.70</td>
 <td>[[VB, 37], [Y4, 37], [AM, 26]]</td>
+<td>ambas_rival</td>
 </tr>
 <tr>
 <th>4</th>
@@ -9004,6 +9010,7 @@ a.anchor-link {
 <td>37.40</td>
 <td>31.40</td>
 <td>[[VB, 37], [Y4, 31], [AM, 31]]</td>
+<td>ambas_rival</td>
 </tr>
 <tr>
 <th>5</th>
@@ -9017,6 +9024,7 @@ a.anchor-link {
 <td>21.10</td>
 <td>54.40</td>
 <td>[[Y4, 54], [VB, 21], [AS, 13], [AM, 11]]</td>
+<td>ambas_rival</td>
 </tr>
 <tr>
 <th>6</th>
@@ -9030,6 +9038,7 @@ a.anchor-link {
 <td>12.40</td>
 <td>87.60</td>
 <td>[[Y4, 88], [VB, 12]]</td>
+<td>ambas</td>
 </tr>
 <tr>
 <th>7</th>
@@ -9043,6 +9052,7 @@ a.anchor-link {
 <td>7.80</td>
 <td>92.20</td>
 <td>[[Y4, 92], [VB, 8]]</td>
+<td>ambas</td>
 </tr>
 <tr>
 <th>8</th>
@@ -9056,6 +9066,7 @@ a.anchor-link {
 <td>6.30</td>
 <td>93.70</td>
 <td>[[Y4, 94], [VB, 6]]</td>
+<td>ambas</td>
 </tr>
 <tr>
 <th>9</th>
@@ -9069,6 +9080,7 @@ a.anchor-link {
 <td>15.40</td>
 <td>32.00</td>
 <td>[[Y4, 32], [AM, 26], [VB, 15], [UA, 13]]</td>
+<td>ambas_rival</td>
 </tr>
 <tr>
 <th>10</th>
@@ -9082,6 +9094,7 @@ a.anchor-link {
 <td>13.40</td>
 <td>28.40</td>
 <td>[[AM, 48], [Y4, 28], [VB, 13], [AA, 8]]</td>
+<td>ambas_rival</td>
 </tr>
 <tr>
 <th>11</th>
@@ -9095,6 +9108,7 @@ a.anchor-link {
 <td>10.00</td>
 <td>34.60</td>
 <td>[[UA, 55], [Y4, 35], [VB, 10]]</td>
+<td>ambas_rival</td>
 </tr>
 </tbody>
 </table>
@@ -9114,7 +9128,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c19">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c19">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9124,8 +9138,32 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">mxg</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">RAW</span><span class="o">/</span><span class="s2">"geo/ne50.geojson"</span><span class="p">))[</span><span class="s2">"features"</span><span class="p">]</span> <span class="k">if</span> <span class="n">f</span><span class="p">[</span><span class="s2">"properties"</span><span class="p">][</span><span class="s2">"ADM0_A3"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"MEX"</span><span class="p">)</span>
 <span class="n">pol</span> <span class="o">=</span> <span class="n">mxg</span><span class="p">[</span><span class="s2">"geometry"</span><span class="p">][</span><span class="s2">"coordinates"</span><span class="p">];</span> <span class="n">J</span><span class="p">[</span><span class="s2">"mapa"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[[[</span><span class="nb">round</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">q_</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="k">for</span> <span class="n">q_</span> <span class="ow">in</span> <span class="n">pol</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">q_</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">12</span><span class="p">]</span>
+<span class="c1"># Vista a Estados Unidos: contorno continental, coordenadas y participación en todo el tráfico internacional</span>
+<span class="n">CONT</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="o">-</span><span class="mi">126</span> <span class="o">&lt;</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">66</span> <span class="ow">and</span> <span class="mi">24</span> <span class="o">&lt;</span> <span class="n">y</span> <span class="o">&lt;</span> <span class="mi">50</span>
+<span class="n">usg</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">RAW</span><span class="o">/</span><span class="s2">"geo/ne50.geojson"</span><span class="p">))[</span><span class="s2">"features"</span><span class="p">]</span> <span class="k">if</span> <span class="n">f</span><span class="p">[</span><span class="s2">"properties"</span><span class="p">][</span><span class="s2">"ADM0_A3"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"USA"</span><span class="p">)</span>
+<span class="n">J</span><span class="p">[</span><span class="s2">"mapa_eeuu"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[[[</span><span class="nb">round</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">q_</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="k">for</span> <span class="n">q_</span> <span class="ow">in</span> <span class="n">usg</span><span class="p">[</span><span class="s2">"geometry"</span><span class="p">][</span><span class="s2">"coordinates"</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">q_</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">25</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">CONT</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">q_</span><span class="p">[</span><span class="mi">0</span><span class="p">])]</span>
+<span class="n">J</span><span class="p">[</span><span class="s2">"coord_us"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">u</span><span class="p">:</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">geo</span><span class="o">.</span><span class="n">longitude_deg</span><span class="p">[</span><span class="n">u</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">geo</span><span class="o">.</span><span class="n">latitude_deg</span><span class="p">[</span><span class="n">u</span><span class="p">]),</span> <span class="mi">2</span><span class="p">)]</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">x</span><span class="p">[</span><span class="s2">"us"</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">J</span><span class="p">[</span><span class="s2">"eeuu"</span><span class="p">]})</span> <span class="k">if</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">geo</span><span class="o">.</span><span class="n">index</span> <span class="ow">and</span> <span class="n">CONT</span><span class="p">(</span><span class="n">geo</span><span class="o">.</span><span class="n">longitude_deg</span><span class="p">[</span><span class="n">u</span><span class="p">],</span> <span class="n">geo</span><span class="o">.</span><span class="n">latitude_deg</span><span class="p">[</span><span class="n">u</span><span class="p">])}</span>
+<span class="n">fuera</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="p">[</span><span class="s2">"p"</span><span class="p">]</span> <span class="k">if</span> <span class="s2">"p"</span> <span class="ow">in</span> <span class="n">x</span> <span class="k">else</span> <span class="n">x</span><span class="p">[</span><span class="s2">"mx"</span><span class="p">]</span><span class="o">+</span><span class="s2">"-"</span><span class="o">+</span><span class="n">x</span><span class="p">[</span><span class="s2">"us"</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">J</span><span class="p">[</span><span class="s2">"eeuu"</span><span class="p">]</span> <span class="k">if</span> <span class="n">x</span><span class="p">[</span><span class="s2">"us"</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">J</span><span class="p">[</span><span class="s2">"coord_us"</span><span class="p">]]</span>
+<span class="n">ii</span> <span class="o">=</span> <span class="n">a</span><span class="p">[(</span><span class="n">a</span><span class="o">.</span><span class="n">medida</span> <span class="o">==</span> <span class="s2">"pasajeros"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">tipo</span> <span class="o">==</span> <span class="s2">"int"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">anio</span> <span class="o">==</span> <span class="n">Y</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">mes</span> <span class="o">&lt;=</span> <span class="n">M</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">();</span> <span class="n">ii</span><span class="p">[</span><span class="s2">"g"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ii</span><span class="o">.</span><span class="n">aerolinea</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">grupo</span><span class="p">);</span> <span class="n">pi</span> <span class="o">=</span> <span class="mi">100</span><span class="o">*</span><span class="n">ii</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"g"</span><span class="p">)</span><span class="o">.</span><span class="n">valor</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">/</span><span class="n">ii</span><span class="o">.</span><span class="n">valor</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">J</span><span class="p">[</span><span class="s2">"intl"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">viva</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">pi</span><span class="p">[</span><span class="s2">"Viva"</span><span class="p">]),</span> <span class="mi">1</span><span class="p">),</span> <span class="n">volaris</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">pi</span><span class="p">[</span><span class="s2">"Volaris"</span><span class="p">]),</span> <span class="mi">1</span><span class="p">),</span> <span class="n">n</span><span class="o">=</span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"k"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"otras"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">J</span><span class="p">[</span><span class="s2">"eeuu"</span><span class="p">]),</span> <span class="n">casi</span><span class="o">=</span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"k"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"ambas"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">J</span><span class="p">[</span><span class="s2">"eeuu"</span><span class="p">]),</span> <span class="n">rutas</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">J</span><span class="p">[</span><span class="s2">"eeuu"</span><span class="p">]),</span> <span class="n">fuera</span><span class="o">=</span><span class="n">fuera</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ii</span><span class="o">.</span><span class="n">valor</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">-</span><span class="n">J</span><span class="p">[</span><span class="s2">"totales"</span><span class="p">][</span><span class="s2">"int"</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">J</span><span class="p">[</span><span class="s2">"mapa_eeuu"</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"mx"</span><span class="p">]</span> <span class="ow">in</span> <span class="n">J</span><span class="p">[</span><span class="s2">"coord"</span><span class="p">]</span> <span class="ow">or</span> <span class="n">x</span><span class="p">[</span><span class="s2">"mx"</span><span class="p">]</span> <span class="ow">in</span> <span class="n">geo</span><span class="o">.</span><span class="n">index</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">J</span><span class="p">[</span><span class="s2">"eeuu"</span><span class="p">])</span>
+<span class="n">J</span><span class="p">[</span><span class="s2">"coord_us"</span><span class="p">]</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">m_</span><span class="p">:</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">geo</span><span class="o">.</span><span class="n">longitude_deg</span><span class="p">[</span><span class="n">m_</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">geo</span><span class="o">.</span><span class="n">latitude_deg</span><span class="p">[</span><span class="n">m_</span><span class="p">]),</span> <span class="mi">2</span><span class="p">)]</span> <span class="k">for</span> <span class="n">m_</span> <span class="ow">in</span> <span class="p">{</span><span class="n">x</span><span class="p">[</span><span class="s2">"mx"</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">J</span><span class="p">[</span><span class="s2">"eeuu"</span><span class="p">]}</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">J</span><span class="p">[</span><span class="s2">"coord"</span><span class="p">])})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">J</span><span class="p">[</span><span class="s2">"intl"</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">J</span><span class="p">[</span><span class="s2">"coord_us"</span><span class="p">]),</span> <span class="s2">"aeropuertos;"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">J</span><span class="p">[</span><span class="s2">"mapa_eeuu"</span><span class="p">])),</span> <span class="s2">"caracteres de contorno"</span><span class="p">)</span>
 <span class="n">J</span><span class="p">[</span><span class="s2">"condiciones"</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">CONF</span><span class="o">/</span><span class="s2">"condiciones.json"</span><span class="p">))</span> <span class="k">if</span> <span class="p">(</span><span class="n">CONF</span><span class="o">/</span><span class="s2">"condiciones.json"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="k">else</span> <span class="p">{}</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>{'viva': 5.0, 'volaris': 13.5, 'n': 15, 'casi': 5, 'rutas': 226, 'fuera': []} 47 aeropuertos; 31662 caracteres de contorno
+</pre>
 </div>
 </div>
 </div>
