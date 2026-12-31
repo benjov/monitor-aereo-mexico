@@ -10,7 +10,7 @@ La autoridad fijó un tope de tarifas contra 2019 y un piso de asientos de 90% d
 
 **Para este caso.** Es el caso más parecido. Las multas fueron posibles porque la base (2019) y el umbral (90%) son explícitos y se miden por ruta. La nota técnica de la CNA no da ninguno de los dos.
 
-**Lo que dirían las partes.** No todo descansó en topes: también se cedieron horarios y derechos en 26 rutas internacionales y 8 nacionales. Además, ambas aerolíneas impugnaron en tribunales la multa por asientos (ch-aviation, 27 ene 2026).
+**Evidencia en otro sentido.** No todo descansó en topes: también se cedieron horarios y derechos en 26 rutas internacionales y 8 nacionales. Además, ambas aerolíneas impugnaron en tribunales la multa por asientos (ch-aviation, 27 ene 2026).
 
 Fuente: [Kyunghyang Shinmun, 22 dic 2025](https://www.khan.co.kr/en/article/202512221202437) (leída).
 
@@ -71,7 +71,7 @@ De 12 estudios de tarifas, 8 hallaron alzas donde se eliminó un rival directo. 
 
 **Para este caso.** Fija el tamaño de efecto que un buen diseño debe poder detectar.
 
-**Lo que dirían las partes.** Los otros 4 de 12 estudios hallaron bajas, efectos mixtos o ninguno. Donde Southwest entró después de fusionarse, las tarifas bajaron de 3% a 9%.
+**Evidencia en otro sentido.** Los otros 4 de 12 estudios hallaron bajas, efectos mixtos o ninguno. Donde Southwest entró después de fusionarse, las tarifas bajaron de 3% a 9%.
 
 Fuente: [GAO-26-107740, jun 2026](https://files.gao.gov/reports/GAO-26-107740/index.html) (leída en parte).
 
@@ -80,7 +80,7 @@ El CADE halló tarifas de Gol 8% menores en rutas traslapadas. Otro estudio del 
 
 **Para este caso.** Medir únicamente las rutas traslapadas puede llevar a la conclusión contraria.
 
-**Lo que dirían las partes.** En las rutas traslapadas, junto con la baja de tarifas, Gol vendió cerca de 38% más asientos. Parte puede ser pasajeros que antes volaban en Webjet.
+**Evidencia en otro sentido.** En las rutas traslapadas, junto con la baja de tarifas, Gol vendió cerca de 38% más asientos. Parte puede ser pasajeros que antes volaban en Webjet.
 
 Fuente: [CeCo (12 sep 2023) y CADE (2021)](https://centrocompetencia.com/evaluacion-expost-fusion-aerolineas-brasileras-importancia-competencia-potencial/) (leída).
 

@@ -8117,6 +8117,145 @@ dtype: float64</pre>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=df0253d4">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Con-ventanas-que-no-se-traslapan">Con ventanas que no se traslapan<a class="anchor-link" href="#Con-ventanas-que-no-se-traslapan">¶</a></h3><p>Las ventanas de 12 meses de arriba comparten meses, así que la dispersión se mide con pocos datos independientes. Aquí se toman solo periodos separados por 12 meses y se repite con cada mes de arranque posible. Con tan pocos periodos la cifra es muy incierta: por eso se reporta el rango entre arranques.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dadb5119">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">q</span> <span class="o">=</span> <span class="n">placebos</span><span class="p">(</span><span class="n">LP</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">INI_P</span><span class="o">+</span><span class="mi">12</span><span class="p">,</span> <span class="n">ult</span><span class="p">);</span> <span class="n">DIS</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">):</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">q</span><span class="p">[(</span><span class="n">q</span><span class="o">.</span><span class="n">index</span><span class="o">-</span><span class="n">q</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">%</span> <span class="mi">12</span> <span class="o">==</span> <span class="n">a</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">3</span><span class="p">:</span> <span class="n">DIS</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">fecha</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">len</span><span class="p">(</span><span class="n">z</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">pct</span><span class="p">(</span><span class="mf">2.8</span><span class="o">*</span><span class="n">z</span><span class="o">.</span><span class="n">std</span><span class="p">()))))</span>
+<span class="n">DIS</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">DIS</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"primer placebo"</span><span class="p">,</span> <span class="s2">"periodos"</span><span class="p">,</span> <span class="s2">"mínimo detectable, %"</span><span class="p">]);</span> <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">DIS</span><span class="p">),</span> <span class="s2">"no hay tres periodos independientes"</span><span class="p">;</span> <span class="n">DIS</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[6]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>primer placebo</th>
+<th>periodos</th>
+<th>mínimo detectable, %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>2023-01</td>
+<td>3</td>
+<td>20.80</td>
+</tr>
+<tr>
+<th>1</th>
+<td>2023-02</td>
+<td>3</td>
+<td>15.00</td>
+</tr>
+<tr>
+<th>2</th>
+<td>2023-03</td>
+<td>3</td>
+<td>14.40</td>
+</tr>
+<tr>
+<th>3</th>
+<td>2023-04</td>
+<td>3</td>
+<td>16.10</td>
+</tr>
+<tr>
+<th>4</th>
+<td>2023-05</td>
+<td>3</td>
+<td>23.40</td>
+</tr>
+<tr>
+<th>5</th>
+<td>2023-06</td>
+<td>3</td>
+<td>28.40</td>
+</tr>
+<tr>
+<th>6</th>
+<td>2023-07</td>
+<td>3</td>
+<td>34.40</td>
+</tr>
+<tr>
+<th>7</th>
+<td>2023-08</td>
+<td>3</td>
+<td>35.30</td>
+</tr>
+<tr>
+<th>8</th>
+<td>2023-09</td>
+<td>3</td>
+<td>36.50</td>
+</tr>
+<tr>
+<th>9</th>
+<td>2023-10</td>
+<td>3</td>
+<td>35.10</td>
+</tr>
+<tr>
+<th>10</th>
+<td>2023-11</td>
+<td>3</td>
+<td>29.60</td>
+</tr>
+<tr>
+<th>11</th>
+<td>2023-12</td>
+<td>3</td>
+<td>21.80</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c07">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8132,7 +8271,7 @@ dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">r</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">PROC</span><span class="o">/</span><span class="s2">"rutas.csv"</span><span class="p">,</span> <span class="n">keep_default_na</span><span class="o">=</span><span class="kc">False</span><span class="p">);</span> <span class="n">r</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">tipo</span> <span class="o">==</span> <span class="s2">"nac"</span><span class="p">];</span> <span class="n">ia</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">CONF</span><span class="o">/</span><span class="s2">"aeropuertos.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"afac"</span><span class="p">)</span><span class="o">.</span><span class="n">iata</span>
@@ -8171,7 +8310,7 @@ dtype: float64</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[6]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[7]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8304,7 +8443,7 @@ dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">G</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">par</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">tipo</span><span class="o">.</span><span class="n">index</span><span class="p">)]</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">g</span><span class="o">=</span><span class="k">lambda</span> <span class="n">z</span><span class="p">:</span> <span class="n">z</span><span class="o">.</span><span class="n">par</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">tipo</span><span class="p">)</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="s2">"ambas"</span><span class="p">:</span> <span class="s2">"Viva y Volaris, sin otro rival"</span><span class="p">,</span> <span class="s2">"ambas_rival"</span><span class="p">:</span> <span class="s2">"Viva y Volaris, con rival"</span><span class="p">})</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">"Demás rutas"</span><span class="p">))</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"t"</span><span class="p">,</span> <span class="s2">"g"</span><span class="p">])</span><span class="o">.</span><span class="n">pasajeros</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">unstack</span><span class="p">()</span>
@@ -8320,7 +8459,7 @@ dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[7]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[8]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8399,11 +8538,11 @@ dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">fila</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">med</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="n">E</span><span class="p">[(</span><span class="n">E</span><span class="o">.</span><span class="n">medida</span> <span class="o">==</span> <span class="n">med</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">E</span><span class="o">.</span><span class="n">meses</span> <span class="o">==</span> <span class="n">h</span><span class="p">)]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">tabla</span><span class="o">=</span><span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">medida</span><span class="o">=</span><span class="n">z</span><span class="o">.</span><span class="n">medida</span><span class="p">,</span> <span class="n">meses</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">meses</span><span class="p">),</span> <span class="n">n</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">placebos</span><span class="p">),</span> <span class="n">media</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">media</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">emd</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">emd</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">E</span><span class="o">.</span><span class="n">itertuples</span><span class="p">()],</span> <span class="n">ciudades</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">metodos</span><span class="o">=</span><span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">m</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">emd</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">S</span><span class="o">.</span><span class="n">items</span><span class="p">()],</span> <span class="n">limpias</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">limpio</span><span class="p">)</span><span class="o">-</span><span class="nb">int</span><span class="p">(</span><span class="n">trat</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="n">emd_limpio</span><span class="o">=</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">LIM</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span> <span class="n">tratadas</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">trat</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="n">control</span><span class="o">=</span><span class="nb">int</span><span class="p">((</span><span class="mi">1</span><span class="o">-</span><span class="n">trat</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="n">corte_inpc</span><span class="o">=</span><span class="n">fecha</span><span class="p">(</span><span class="n">ult</span><span class="p">),</span>
+<span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">tabla</span><span class="o">=</span><span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">medida</span><span class="o">=</span><span class="n">z</span><span class="o">.</span><span class="n">medida</span><span class="p">,</span> <span class="n">meses</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">meses</span><span class="p">),</span> <span class="n">n</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">placebos</span><span class="p">),</span> <span class="n">media</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">media</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">emd</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">emd</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">E</span><span class="o">.</span><span class="n">itertuples</span><span class="p">()],</span> <span class="n">ciudades</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">metodos</span><span class="o">=</span><span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">m</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">emd</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">S</span><span class="o">.</span><span class="n">items</span><span class="p">()],</span> <span class="n">separadas</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">DIS</span><span class="o">.</span><span class="n">periodos</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span> <span class="nb">min</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">DIS</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">())),</span> <span class="nb">max</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">DIS</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()))),</span> <span class="n">limpias</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">limpio</span><span class="p">)</span><span class="o">-</span><span class="nb">int</span><span class="p">(</span><span class="n">trat</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="n">emd_limpio</span><span class="o">=</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">LIM</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span> <span class="n">tratadas</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">trat</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="n">control</span><span class="o">=</span><span class="nb">int</span><span class="p">((</span><span class="mi">1</span><span class="o">-</span><span class="n">trat</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="n">corte_inpc</span><span class="o">=</span><span class="n">fecha</span><span class="p">(</span><span class="n">ult</span><span class="p">),</span>
   <span class="n">placebos</span><span class="o">=</span><span class="p">[[</span><span class="n">fecha</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">pct</span><span class="p">(</span><span class="n">v</span><span class="p">)),</span> <span class="mi">1</span><span class="p">)]</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">PP</span><span class="o">.</span><span class="n">items</span><span class="p">()],</span> <span class="n">tend</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">t</span><span class="o">=</span><span class="p">[</span><span class="n">fecha</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">index</span><span class="p">],</span> <span class="o">**</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">G</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">G</span><span class="p">})),</span> <span class="nb">open</span><span class="p">(</span><span class="n">PROC</span><span class="o">/</span><span class="s2">"experimento.json"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">),</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">E</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 </pre></div>
@@ -8416,7 +8555,7 @@ dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[8]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[9]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">

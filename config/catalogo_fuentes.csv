@@ -5,17 +5,8 @@ BTS T-100 internacional,Pasajeros y asientos por aerolínea y ruta con EE. UU.,I
 INEGI INPC,"Precio del transporte aéreo: nacional, quincenal y 55 ciudades",Integrada,"Descarga automática, sin clave",https://www.inegi.org.mx/app/indicesdeprecios/
 INEGI ENIGH 2016 a 2024,"Hogares que vuelan y su gasto, por ingreso",Integrada,2024 separa vuelos nacionales de internacionales,https://www.inegi.org.mx/programas/enigh/nc/2024/
 Wikipedia listas de destinos,Qué aerolínea vuela cada ruta,Integrada,"Presencia, no participación",https://en.wikipedia.org/
+"Viva y Volaris, sitios web",Rutas que cada aerolínea anuncia,Integrada,Incluye rutas con conexión; no se guardan precios,https://www.volaris.com/es-mx/sitemap.xml
 AFAC índice de puntualidad,Demoras por aerolínea en el AICM y su causa,Integrada,Solo AICM; AFAC no publica después de junio de 2025,https://www.gob.mx/afac/acciones-y-programas/aeropuerto-internacional-de-la-ciudad-de-mexico-aicm-280442
 AICM horarios asignados,"Ocupación de horarios por hora, día y aerolínea",Integrada,Cuatro semanas hacia adelante; el reparto por aerolínea es de una,https://www.aicm.com.mx/aicm/negocios/slots
 "Volaris, informe anual ante la SEC","Ingresos, combustible y margen",Integrada,Los datos estructurados llegan a 2024; Viva no reporta ahí,https://data.sec.gov/api/xbrl/companyfacts/CIK0001520504.json
 "IMT, notas mensuales",Precio promedio nacional de la turbosina,Integrada,"Desde 2023, con meses sin dato",https://www.gob.mx/imt/archivo/articulos
-"ASA, tarifas",Turbosina por aeropuerto y semana; TUA por aeropuerto,Descarga manual,"Solo la tarifa vigente, exportable a Excel; sin historia",https://tarifas.asa.gob.mx/
-Datos abiertos AICM y Grupo Marina,Operación mensual por aeropuerto,Descarga manual,El sitio rechaza la descarga automática; hay que bajarlo desde el navegador,https://www.datos.gob.mx/
-IMT MONITOREAA,Variables económicas y operativas mensuales de la aviación,Descarga manual,El sitio rechaza la descarga automática; hay que bajarlo desde el navegador,https://www.datos.gob.mx/
-Profeco políticas de compensación,Políticas por aerolínea desde 2019,Descarga manual,El sitio rechaza la descarga automática; hay que bajarlo desde el navegador,https://www.datos.gob.mx/
-Reportes trimestrales de emisoras,"Ingreso por pasajero y costo por asiento, cada trimestre",Viable,"Son PDF; Volaris, GAP, ASUR y OMA son públicas",https://ir.volaris.com/
-Captura propia de tarifas,Tarifa y equipaje por ruta y anticipación,Por construir,Debe empezar antes del cierre; revisar términos de uso de cada sitio,
-Solicitud de transparencia a AFAC,Pasajeros y asientos por aerolínea y ruta doméstica,Por solicitar,Es el hueco más importante,https://www.plataformadetransparencia.org.mx/
-OpenSky Network,Vuelos observados por aerolínea y ruta,Requiere convenio,El histórico exige acceso de investigación,https://opensky-network.org/
-OAG o Cirium,Itinerarios y asientos programados por aerolínea y ruta,De pago,Resolvería el cruce aerolínea por ruta,https://www.oag.com/
-ATPCO o Infare,Tarifas históricas por ruta,De pago,Permitiría una línea base retroactiva,https://www.infare.com/

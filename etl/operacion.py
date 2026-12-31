@@ -1,8 +1,8 @@
 """Puntualidad por aerolínea en el AICM (AFAC), horarios asignados del AICM, estados financieros de Volaris (SEC) y precio de la turbosina (IMT).
 Son fuentes complementarias: si una no responde, se conserva lo último y el resto del monitor sigue."""
-import re, io, sys, json, time, html, datetime, requests, openpyxl, pandas as pd
+import os, re, io, sys, json, time, html, signal, datetime, requests, openpyxl, pandas as pd
 from concurrent.futures import ThreadPoolExecutor
-from comun import RAW
+from comun import RAW, aviso
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/140 Safari/537.36"}
 PUNT = "https://www.gob.mx/afac/acciones-y-programas/aeropuerto-internacional-de-la-ciudad-de-mexico-aicm-280442"
 AICM = "https://www.aicm.com.mx/aicm/negocios/slots"
@@ -73,6 +73,7 @@ def baja_aerolineas():
         assert len(q) == T[dias[i], h], f"el detalle de {dias[i]} {h} h trae {len(q)} horarios y la tabla {T[dias[i], h]}"
         return [(dias[i], h, a) for a in q]
     with ThreadPoolExecutor(3) as e: A = [x for r in e.map(una, [(i, h) for i in range(7) for h in range(24) if T[dias[i], h]]) for x in r]
+    guarda(RAW/"slots/aerolineas_tabla.csv", pd.DataFrame([(d, h, v) for (d, h), v in sorted(T.items())], columns=["fecha", "hora", "asignados"]).to_csv(index=False).encode())   # la tabla de esa misma consulta: después puede cambiar
     guarda(f, pd.DataFrame(A, columns=["fecha", "hora", "aerolinea"]).value_counts().rename("asignados").reset_index().sort_values(["fecha", "hora", "aerolinea"]).to_csv(index=False).encode())
 
 # --- Volaris ante la SEC
@@ -103,7 +104,10 @@ def baja_turbosina():
     assert not d.duplicated(["anio", "mes"]).any() and d.precio.between(3, 60).all(), "dos notas del IMT dan el mismo mes o hay un precio imposible"
     guarda(f, d.sort_values(["anio", "mes"]).to_csv(index=False).encode())
 MESN = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+LIMITE = 480   # segundos: un sitio lento no debe agotar el tiempo de la corrida automática
+def corta(*_): aviso(f"operacion.py rebasó {LIMITE//60} minutos; se conserva lo anterior de lo que faltaba"); os._exit(0)
 if __name__ == "__main__":
+    signal.signal(signal.SIGALRM, corta); signal.alarm(LIMITE)
     for f in (baja_puntualidad, baja_slots, baja_aerolineas, baja_sec, baja_turbosina):
         try: f(); print(f.__name__, "ok")
-        except Exception as e: print("AVISO", f.__name__, "no respondió; se conserva lo anterior:", type(e).__name__, str(e)[:120])
+        except Exception as e: aviso(f.__name__, "no respondió; se conserva lo anterior:", type(e).__name__, str(e)[:120])

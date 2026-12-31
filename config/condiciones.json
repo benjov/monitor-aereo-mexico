@@ -8,13 +8,13 @@
    "texto": "Vender al menos 50% de los boletos de cada ruta doméstica a una tarifa base igual o menor al costo por asiento",
    "plazo": "Hasta que entre un nuevo competidor; la nota técnica también habla del “crecimiento de un operador”",
    "datos": "privado",
-   "mide": "Tarifas y costo por asiento por ruta. Solo lo ve el auditor; por fuera se aproxima con captura de tarifas publicadas.",
+   "mide": "Tarifas y costo por asiento por ruta. Solo lo ve el auditor.",
    "metrica": null
   },
   {
    "id": "continente",
    "bloque": "Precios",
-   "texto": "Precio promedio anual del boleto más barato entre aerolíneas comparables del continente",
+   "texto": "Tener el precio promedio anual de boletos más bajo entre las aerolíneas comparables del continente",
    "plazo": "10 años (comunicado)",
    "datos": "parcial",
    "mide": "Reportes trimestrales de emisoras (ingreso por pasajero). Falta saber qué aerolíneas son “comparables” y si se ajusta por distancia.",
@@ -26,7 +26,7 @@
    "texto": "Tarifas de equipaje domésticas no suben más que la inflación",
    "plazo": "10 años",
    "datos": "parcial",
-   "mide": "Captura periódica de tarifas de equipaje en los sitios contra el INPC. Hay que empezar antes del cierre para tener línea base.",
+   "mide": "Tarifas de equipaje publicadas en los sitios, contra el INPC.",
    "metrica": null
   },
   {
@@ -59,8 +59,8 @@
   {
    "id": "pasajeros",
    "bloque": "Oferta",
-   "texto": "8 millones de pasajeros nuevos",
-   "plazo": "Máximo 5 años",
+   "texto": "Incrementar el número de pasajeros transportados en 8 millones de pasajeros nuevos",
+   "plazo": "Máximo 5 años, a partir del cierre (comunicado)",
    "datos": "abierto",
    "mide": "Pasajeros por aerolínea (AFAC). La nota no dice si son anuales o acumulados.",
    "metrica": "pasajeros"
@@ -69,7 +69,7 @@
    "id": "nuevas",
    "bloque": "Conectividad",
    "texto": "Abrir al menos 45 rutas nuevas",
-   "plazo": "Máximo 5 años",
+   "plazo": "Máximo 5 años, a partir del cierre (comunicado)",
    "datos": "parcial",
    "mide": "Altas de pares de ciudades en AFAC, atribuidas con el tamizaje de presencia.",
    "metrica": "nuevas"
@@ -106,12 +106,16 @@
   "Auditor externo independiente, propuesto y pagado por las partes y aprobado por la CNA, con informes semestrales y específicos.",
   "Informes anuales consolidados de las empresas a la CNA.",
   "En caso fortuito o fuerza mayor, las condiciones pueden suspenderse temporalmente si las empresas lo piden, acreditan que no pueden cumplir y la CNA lo evalúa.",
-  "Si incumplen: multa de hasta 12% de los ingresos, posible desconcentración y, según el artículo 65 de la ley, la operación puede volver a investigarse."
+  "Si incumplen: multa de hasta 12% de los ingresos y posible desconcentración. Además, el artículo 65 de la Ley Federal de Competencia Económica permite volver a investigar una operación autorizada si no se cumplen sus condiciones."
  ],
  "diferencias": [
   "Cuándo terminan: en boletos a costo y en rutas, la nota técnica dice “hasta en tanto no entre un nuevo competidor”; más adelante agrega que varias condiciones dependen de “la entrada o crecimiento de un operador”, sin decir cuáles. El comunicado habla de un competidor nuevo “al mercado mexicano”. No es lo mismo: con “crecimiento”, bastaría que se expanda una aerolínea que ya opera.",
   "Boletos a costo: la nota técnica habla de cada ruta doméstica y de una tarifa igual o menor al costo; el comunicado, de todas las rutas y de un precio igual al costo.",
   "Precio más barato del continente: la nota habla del precio de los boletos; el comunicado, del precio por asiento.",
-  "Frecuencias mínimas: la nota las limita a rutas domésticas; el comunicado dice en todas."
+  "Frecuencias mínimas: la nota las limita a rutas domésticas; el comunicado dice en todas.",
+  "Pasajeros: la nota dice “8 millones de pasajeros nuevos”; el comunicado, “transportar 8 millones de pasajeros adicionales en cinco años”. Ninguno aclara si es un nivel anual o un acumulado.",
+  "Interlínea: el comunicado habla de aerolíneas pequeñas; la nota, de las que tengan cierta capacidad operativa.",
+  "Equipaje: la nota limita la obligación a tarifas domésticas; el comunicado no hace esa distinción.",
+  "Plazo de crecimiento: el comunicado cuenta los cinco años “a partir del cierre”; la nota no dice desde cuándo."
  ]
 }

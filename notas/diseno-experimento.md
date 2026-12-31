@@ -28,10 +28,10 @@
 
 **Calidad y costos.** Puntualidad por aerolínea en el AICM, solo hasta junio de 2025; combustible y margen de Volaris, anual. Son línea base, no alcanzan para medir el efecto.
 
-**Lo que hay que poder responder.** Eficiencias; qué habría pasado sin la fusión, incluida la salida de una aerolínea; autobús como sustituto; entrada de rivales; y si las tarifas bajan. El método se fija antes y se reporta cualquiera que sea el resultado.
+**Explicaciones alternativas que el estudio debe considerar.** Eficiencias; qué habría pasado sin la fusión, incluida la salida de una aerolínea; autobús como sustituto; entrada de rivales; y si las tarifas bajan. El método se fija antes y se reporta cualquiera que sea el resultado.
 
 **Dos efectos distintos.** Las condiciones empiezan con la fusión, así que se mide el efecto conjunto. Separarlos exige variación entre rutas en qué condición aplica.
 
-**Pendiente.** Tamaño de muestra con tarifas reales; registro previo (OSF); solicitud a AFAC de pasajeros por aerolínea y ruta.
+**Pendiente.** Tamaño de muestra con tarifas reales; registro previo (OSF); los pasajeros por aerolínea y ruta doméstica, que no son públicos.
 
 **Fuentes.** Notificación y condiciones: CNA, nota técnica del expediente CNT-181-2025 y comunicado CNA-022-2026. Rival potencial: evaluación de Gol–Webjet en Brasil (CentroCompetencia) y estudios de EE. UU. en GAO-26-107740; ambos en `notas/mejores-practicas.md`. Turbosina: promedio mensual del IMT (`notebooks/13_operacion`); precio semanal por aeropuerto, ASA. Pasajeros y puntualidad: AFAC. Rutas a EE. UU.: T-100. Costos: informes de Volaris ante la SEC. Capacidad del AICM: DOF, 7 de mayo de 2026.
