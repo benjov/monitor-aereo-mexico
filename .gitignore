@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+# microdatos de la ENIGH: 266 MB; su huella está en data/processed/fuentes.csv
+data/raw/enigh/
+data/raw/*/previos/
+# archivos locales
+interno/
+CLAUDE.md
+.claude/

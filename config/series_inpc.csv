@@ -1,0 +1,172 @@
+ciudad,nombre,frecuencia,serie,numero
+nacional,Nacional,mensual,general,865586
+nacional,Nacional,mensual,autobus,865962
+nacional,Nacional,mensual,aereo,865963
+nacional,Nacional,quincenal,general,821908
+nacional,Nacional,quincenal,autobus,822284
+nacional,Nacional,quincenal,aereo,822285
+cdmx,7. Area Metropolitana de la Cd. de México,mensual,general,870982
+cdmx,7. Area Metropolitana de la Cd. de México,mensual,autobus,871331
+cdmx,7. Area Metropolitana de la Cd. de México,mensual,aereo,871332
+acapulco,"Acapulco, Gro.",mensual,general,871518
+acapulco,"Acapulco, Gro.",mensual,autobus,871867
+acapulco,"Acapulco, Gro.",mensual,aereo,871868
+aguascalientes,"Aguascalientes, Ags.",mensual,general,871948
+aguascalientes,"Aguascalientes, Ags.",mensual,autobus,872297
+aguascalientes,"Aguascalientes, Ags.",mensual,aereo,872298
+atlacomulco,"Atlacomulco, Méx.",mensual,general,872378
+atlacomulco,"Atlacomulco, Méx.",mensual,autobus,872727
+atlacomulco,"Atlacomulco, Méx.",mensual,aereo,872728
+campeche,"Campeche, Camp.",mensual,general,872808
+campeche,"Campeche, Camp.",mensual,autobus,873157
+campeche,"Campeche, Camp.",mensual,aereo,873158
+cancun,"Cancún, Q. Roo.",mensual,general,873238
+cancun,"Cancún, Q. Roo.",mensual,autobus,873587
+cancun,"Cancún, Q. Roo.",mensual,aereo,873588
+cd_acuna,"Cd. Acuña, Coah.",mensual,general,873668
+cd_acuna,"Cd. Acuña, Coah.",mensual,autobus,874017
+cd_acuna,"Cd. Acuña, Coah.",mensual,aereo,874018
+cd_jimenez,"Cd. Jiménez, Chih.",mensual,general,874098
+cd_jimenez,"Cd. Jiménez, Chih.",mensual,autobus,874447
+cd_jimenez,"Cd. Jiménez, Chih.",mensual,aereo,874448
+cd_juarez,"Cd. Juárez, Chih.",mensual,general,874528
+cd_juarez,"Cd. Juárez, Chih.",mensual,autobus,874877
+cd_juarez,"Cd. Juárez, Chih.",mensual,aereo,874878
+chetumal,"Chetumal, Q.R.",mensual,general,874958
+chetumal,"Chetumal, Q.R.",mensual,autobus,875307
+chetumal,"Chetumal, Q.R.",mensual,aereo,875308
+chihuahua,"Chihuahua, Chih.",mensual,general,875388
+chihuahua,"Chihuahua, Chih.",mensual,autobus,875737
+chihuahua,"Chihuahua, Chih.",mensual,aereo,875738
+coatzacoalcos,"Coatzacoalcos, Ver.",mensual,general,875818
+coatzacoalcos,"Coatzacoalcos, Ver.",mensual,autobus,876167
+coatzacoalcos,"Coatzacoalcos, Ver.",mensual,aereo,876168
+colima,"Colima, Col.",mensual,general,876248
+colima,"Colima, Col.",mensual,autobus,876597
+colima,"Colima, Col.",mensual,aereo,876598
+cordoba,"Córdoba, Ver.",mensual,general,876678
+cordoba,"Córdoba, Ver.",mensual,autobus,877027
+cordoba,"Córdoba, Ver.",mensual,aereo,877028
+cortazar,"Cortazar, Gto.",mensual,general,877108
+cortazar,"Cortazar, Gto.",mensual,autobus,877457
+cortazar,"Cortazar, Gto.",mensual,aereo,877458
+cuernavaca,"Cuernavaca, Mor.",mensual,general,877538
+cuernavaca,"Cuernavaca, Mor.",mensual,autobus,877887
+cuernavaca,"Cuernavaca, Mor.",mensual,aereo,877888
+culiacan,"Culiacán, Sin.",mensual,general,877968
+culiacan,"Culiacán, Sin.",mensual,autobus,878317
+culiacan,"Culiacán, Sin.",mensual,aereo,878318
+durango,"Durango, Dgo.",mensual,general,878398
+durango,"Durango, Dgo.",mensual,autobus,878747
+durango,"Durango, Dgo.",mensual,aereo,878748
+esperanza,"Esperanza, Son.",mensual,general,878828
+esperanza,"Esperanza, Son.",mensual,autobus,879177
+esperanza,"Esperanza, Son.",mensual,aereo,879178
+fresnillo,"Fresnillo, Zac.",mensual,general,879258
+fresnillo,"Fresnillo, Zac.",mensual,autobus,879607
+fresnillo,"Fresnillo, Zac.",mensual,aereo,879608
+guadalajara,"Guadalajara, Jal.",mensual,general,879688
+guadalajara,"Guadalajara, Jal.",mensual,autobus,880037
+guadalajara,"Guadalajara, Jal.",mensual,aereo,880038
+hermosillo,"Hermosillo, Son.",mensual,general,880224
+hermosillo,"Hermosillo, Son.",mensual,autobus,880573
+hermosillo,"Hermosillo, Son.",mensual,aereo,880574
+huatabampo,"Huatabampo, Son.",mensual,general,880654
+huatabampo,"Huatabampo, Son.",mensual,autobus,881003
+huatabampo,"Huatabampo, Son.",mensual,aereo,881004
+iguala,"Iguala, Gro.",mensual,general,881084
+iguala,"Iguala, Gro.",mensual,autobus,881433
+iguala,"Iguala, Gro.",mensual,aereo,881434
+izucar_de_matamoros,"Izúcar de Matamoros, Pue.",mensual,general,881514
+izucar_de_matamoros,"Izúcar de Matamoros, Pue.",mensual,autobus,881863
+izucar_de_matamoros,"Izúcar de Matamoros, Pue.",mensual,aereo,881864
+jacona,"Jacona, Mich.",mensual,general,881944
+jacona,"Jacona, Mich.",mensual,autobus,882293
+jacona,"Jacona, Mich.",mensual,aereo,882294
+la_paz,"La Paz, B.C.S.",mensual,general,882374
+la_paz,"La Paz, B.C.S.",mensual,autobus,882723
+la_paz,"La Paz, B.C.S.",mensual,aereo,882724
+leon,"León, Gto.",mensual,general,882804
+leon,"León, Gto.",mensual,autobus,883153
+leon,"León, Gto.",mensual,aereo,883154
+matamoros,"Matamoros, Tamps.",mensual,general,883234
+matamoros,"Matamoros, Tamps.",mensual,autobus,883583
+matamoros,"Matamoros, Tamps.",mensual,aereo,883584
+merida,"Mérida, Yuc.",mensual,general,883664
+merida,"Mérida, Yuc.",mensual,autobus,884013
+merida,"Mérida, Yuc.",mensual,aereo,884014
+mexicali,"Mexicali, B.C.",mensual,general,884094
+mexicali,"Mexicali, B.C.",mensual,autobus,884443
+mexicali,"Mexicali, B.C.",mensual,aereo,884444
+monclova,"Monclova, Coah.",mensual,general,884524
+monclova,"Monclova, Coah.",mensual,autobus,884873
+monclova,"Monclova, Coah.",mensual,aereo,884874
+monterrey,"Monterrey, N.L.",mensual,general,884954
+monterrey,"Monterrey, N.L.",mensual,autobus,885303
+monterrey,"Monterrey, N.L.",mensual,aereo,885304
+morelia,"Morelia, Mich.",mensual,general,885490
+morelia,"Morelia, Mich.",mensual,autobus,885839
+morelia,"Morelia, Mich.",mensual,aereo,885840
+oaxaca,"Oaxaca, Oax.",mensual,general,885920
+oaxaca,"Oaxaca, Oax.",mensual,autobus,886269
+oaxaca,"Oaxaca, Oax.",mensual,aereo,886270
+pachuca,"Pachuca, Hgo.",mensual,general,886350
+pachuca,"Pachuca, Hgo.",mensual,autobus,886699
+pachuca,"Pachuca, Hgo.",mensual,aereo,886700
+puebla,"Puebla, Pue.",mensual,general,886780
+puebla,"Puebla, Pue.",mensual,autobus,887129
+puebla,"Puebla, Pue.",mensual,aereo,887130
+queretaro,"Querétaro, Qro.",mensual,general,887210
+queretaro,"Querétaro, Qro.",mensual,autobus,887559
+queretaro,"Querétaro, Qro.",mensual,aereo,887560
+saltillo,"Saltillo, Coah.",mensual,general,887640
+saltillo,"Saltillo, Coah.",mensual,autobus,887989
+saltillo,"Saltillo, Coah.",mensual,aereo,887990
+san_andres_tuxtla,"San Andrés Tuxtla, Ver.",mensual,general,888070
+san_andres_tuxtla,"San Andrés Tuxtla, Ver.",mensual,autobus,888419
+san_andres_tuxtla,"San Andrés Tuxtla, Ver.",mensual,aereo,888420
+san_luis_potosi,"San Luis Potosí, S.L.P.",mensual,general,888500
+san_luis_potosi,"San Luis Potosí, S.L.P.",mensual,autobus,888849
+san_luis_potosi,"San Luis Potosí, S.L.P.",mensual,aereo,888850
+tampico,"Tampico, Tamps.",mensual,general,888930
+tampico,"Tampico, Tamps.",mensual,autobus,889279
+tampico,"Tampico, Tamps.",mensual,aereo,889280
+tapachula,"Tapachula, Chis.",mensual,general,889360
+tapachula,"Tapachula, Chis.",mensual,autobus,889709
+tapachula,"Tapachula, Chis.",mensual,aereo,889710
+tehuantepec,"Tehuantepec, Oax.",mensual,general,889790
+tehuantepec,"Tehuantepec, Oax.",mensual,autobus,890139
+tehuantepec,"Tehuantepec, Oax.",mensual,aereo,890140
+tepatitlan,"Tepatitlán, Jal.",mensual,general,890220
+tepatitlan,"Tepatitlán, Jal.",mensual,autobus,890569
+tepatitlan,"Tepatitlán, Jal.",mensual,aereo,890570
+tepic,"Tepic, Nay.",mensual,general,890650
+tepic,"Tepic, Nay.",mensual,autobus,890999
+tepic,"Tepic, Nay.",mensual,aereo,891000
+tijuana,"Tijuana, B.C.",mensual,general,891080
+tijuana,"Tijuana, B.C.",mensual,autobus,891429
+tijuana,"Tijuana, B.C.",mensual,aereo,891430
+tlaxcala,"Tlaxcala, Tlax.",mensual,general,891510
+tlaxcala,"Tlaxcala, Tlax.",mensual,autobus,891859
+tlaxcala,"Tlaxcala, Tlax.",mensual,aereo,891860
+toluca,"Toluca, Edo. de Méx.",mensual,general,891940
+toluca,"Toluca, Edo. de Méx.",mensual,autobus,892289
+toluca,"Toluca, Edo. de Méx.",mensual,aereo,892290
+torreon,"Torreón, Coah.",mensual,general,892370
+torreon,"Torreón, Coah.",mensual,autobus,892719
+torreon,"Torreón, Coah.",mensual,aereo,892720
+tulancingo,"Tulancingo, Hgo.",mensual,general,892800
+tulancingo,"Tulancingo, Hgo.",mensual,autobus,893149
+tulancingo,"Tulancingo, Hgo.",mensual,aereo,893150
+tuxtla_gutierrez,"Tuxtla Gutiérrez, Chis.",mensual,general,893230
+tuxtla_gutierrez,"Tuxtla Gutiérrez, Chis.",mensual,autobus,893579
+tuxtla_gutierrez,"Tuxtla Gutiérrez, Chis.",mensual,aereo,893580
+veracruz,"Veracruz,Ver.",mensual,general,893660
+veracruz,"Veracruz,Ver.",mensual,autobus,894009
+veracruz,"Veracruz,Ver.",mensual,aereo,894010
+villahermosa,"Villahermosa, Tab.",mensual,general,894090
+villahermosa,"Villahermosa, Tab.",mensual,autobus,894439
+villahermosa,"Villahermosa, Tab.",mensual,aereo,894440
+zacatecas,"Zacatecas, Zac.",mensual,general,894520
+zacatecas,"Zacatecas, Zac.",mensual,autobus,894869
+zacatecas,"Zacatecas, Zac.",mensual,aereo,894870

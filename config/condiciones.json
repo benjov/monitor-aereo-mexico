@@ -1,0 +1,116 @@
+{
+ "expediente": "CNT-181-2025",
+ "fuente": "Nota técnica CNA, comunicado CNA-022-2026 (22 dic 2026)",
+ "lista": [
+  {
+   "id": "boletos",
+   "bloque": "Precios",
+   "texto": "Vender al menos 50% de los boletos de cada ruta doméstica a una tarifa base igual o menor al costo por asiento",
+   "plazo": "Hasta que entre un nuevo competidor (el comunicado dice “al mercado mexicano”)",
+   "datos": "privado",
+   "mide": "Tarifas y costo por asiento por ruta. Solo lo ve el auditor; por fuera se aproxima con captura de tarifas publicadas.",
+   "metrica": null
+  },
+  {
+   "id": "continente",
+   "bloque": "Precios",
+   "texto": "Precio promedio anual del boleto más barato entre aerolíneas comparables del continente",
+   "plazo": "10 años (comunicado)",
+   "datos": "parcial",
+   "mide": "Reportes trimestrales de emisoras (ingreso por pasajero). Falta saber qué aerolíneas son “comparables” y si se ajusta por distancia.",
+   "metrica": null
+  },
+  {
+   "id": "equipaje",
+   "bloque": "Precios",
+   "texto": "Tarifas de equipaje domésticas no suben más que la inflación",
+   "plazo": "10 años",
+   "datos": "parcial",
+   "mide": "Captura periódica de tarifas de equipaje en los sitios contra el INPC. Hay que empezar antes del cierre para tener línea base.",
+   "metrica": null
+  },
+  {
+   "id": "asientos",
+   "bloque": "Oferta",
+   "texto": "No reducir el total de asientos ofrecidos",
+   "plazo": "10 años",
+   "datos": "abierto",
+   "mide": "Asientos implícitos = pasajeros ÷ factor de ocupación (AFAC).",
+   "metrica": "asientos"
+  },
+  {
+   "id": "crecer",
+   "bloque": "Oferta",
+   "texto": "Sumar al menos 1.4 millones de asientos cada año respecto del anterior",
+   "plazo": "5 años",
+   "datos": "abierto",
+   "mide": "Mismo indicador, comparación anual.",
+   "metrica": "crecer"
+  },
+  {
+   "id": "rutas",
+   "bloque": "Oferta",
+   "texto": "No eliminar ninguna ruta y mantener un mínimo de vuelos semanales en las domésticas",
+   "plazo": "Hasta que entre un nuevo competidor (el comunicado dice “al mercado mexicano”)",
+   "datos": "parcial",
+   "mide": "Rutas operadas por aerolínea (AFAC, total) y vuelos por par de ciudades (AFAC, sin aerolínea). El mínimo semanal no es público.",
+   "metrica": "rutas"
+  },
+  {
+   "id": "pasajeros",
+   "bloque": "Oferta",
+   "texto": "8 millones de pasajeros nuevos",
+   "plazo": "Máximo 5 años",
+   "datos": "abierto",
+   "mide": "Pasajeros por aerolínea (AFAC). La nota no dice si son anuales o acumulados.",
+   "metrica": "pasajeros"
+  },
+  {
+   "id": "nuevas",
+   "bloque": "Conectividad",
+   "texto": "Abrir al menos 45 rutas nuevas",
+   "plazo": "Máximo 5 años",
+   "datos": "parcial",
+   "mide": "Altas de pares de ciudades en AFAC, atribuidas con el tamizaje de presencia.",
+   "metrica": "nuevas"
+  },
+  {
+   "id": "interlinea",
+   "bloque": "Conectividad",
+   "texto": "Ofrecer acuerdos interlínea no discriminatorios a aerolíneas con cierta capacidad operativa",
+   "plazo": "10 años",
+   "datos": "privado",
+   "mide": "Seguimiento de acuerdos anunciados. Los requisitos de capacidad no son públicos.",
+   "metrica": null
+  },
+  {
+   "id": "laboral",
+   "bloque": "Laboral",
+   "texto": "Respetar condiciones laborales y mantener el número de pilotos y tripulantes de cabina",
+   "plazo": "10 años",
+   "datos": "parcial",
+   "mide": "Reportes anuales de emisoras y contratos colectivos depositados. La flota (AFAC) sirve de alerta temprana.",
+   "metrica": "flota"
+  },
+  {
+   "id": "reversible",
+   "bloque": "Reversibilidad",
+   "texto": "Preservar las condiciones legales, técnicas, operativas y patrimoniales para poder separar la empresa si incumple",
+   "plazo": "El comunicado no da plazo",
+   "datos": "privado",
+   "mide": "Solo lo ven la CNA y el auditor. Por fuera, avisos de integración de flotas, sistemas o activos. Aparece en el comunicado, no en la nota técnica.",
+   "metrica": null
+  }
+ ],
+ "vigilancia": [
+  "Auditor externo independiente, propuesto y pagado por las partes y aprobado por la CNA, con informes semestrales y específicos.",
+  "Informes anuales consolidados de las empresas a la CNA.",
+  "En caso fortuito o fuerza mayor, las condiciones pueden suspenderse temporalmente si las empresas lo piden, acreditan que no pueden cumplir y la CNA lo evalúa.",
+  "Si incumplen: multa de hasta 12% de los ingresos, posible desconcentración y, según el artículo 65 de la ley, la operación puede volver a investigarse."
+ ],
+ "diferencias": [
+  "Boletos a costo: la nota técnica habla de cada ruta doméstica y de una tarifa igual o menor al costo; el comunicado, de todas las rutas y de un precio igual al costo.",
+  "Precio más barato del continente: la nota habla del precio de los boletos; el comunicado, del precio por asiento.",
+  "Frecuencias mínimas: la nota las limita a rutas domésticas; el comunicado dice en todas."
+ ]
+}

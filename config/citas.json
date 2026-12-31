@@ -1,0 +1,14 @@
+{
+ "gao": {
+  "min": 1,
+  "max": 8,
+  "otros": 4,
+  "total": 12,
+  "swa": 3.7,
+  "fuente": "GAO-26-107740"
+ },
+ "turbosina": {
+  "v": 114,
+  "fuente": "ALTA, citada por El CEO, 22 oct 2026"
+ }
+}

@@ -1,0 +1,113 @@
+[
+ {
+  "tema": "Vigilar condiciones",
+  "caso": "Corea del Sur: Korean Air–Asiana (2024)",
+  "hallazgo": "La autoridad fijó un tope de tarifas contra 2019 y un piso de asientos de 90% de 2019. En el primer año multó dos veces: 12,100 millones de wones por alzas de hasta 28.2% sobre lo permitido, y 6,460 millones porque Incheon–Fráncfort bajó a 69.5% de los asientos de 2019.",
+  "leccion": "Es el caso más parecido. Las multas fueron posibles porque la base (2019) y el umbral (90%) son explícitos y se miden por ruta. La nota técnica de la CNA no da ninguno de los dos.",
+  "url": "https://www.khan.co.kr/en/article/202512221202437",
+  "fuente": "Kyunghyang Shinmun, 22 dic 2025",
+  "lectura": "leída",
+  "contra": "No todo descansó en topes: también se cedieron horarios y derechos en 26 rutas internacionales y 8 nacionales. Además, ambas aerolíneas impugnaron en tribunales la multa por asientos (ch-aviation, 27 ene 2026)."
+ },
+ {
+  "tema": "Vigilar condiciones",
+  "caso": "México: Cintra (Aeroméxico–Mexicana, 1995)",
+  "hallazgo": "La autoridad autorizó con condiciones y un agente consultor externo, SAI, que revisaba diferencias entre ingreso y costo y alzas excepcionales por tramo. En 1997 dio por cumplidas algunas condiciones solo en parte; en 1999 reiteró una suspensión y ordenó investigar a Mexicana por presuntas prácticas monopólicas, no por incumplir condiciones.",
+  "leccion": "Hay precedente mexicano de vigilante externo en aerolíneas, con análisis ruta por ruta.",
+  "url": "https://normaplus.ai/case-search?caseLink=CNT-025-1995&details=true",
+  "fuente": "Expediente CNT-025-1995",
+  "lectura": "ficha"
+ },
+ {
+  "tema": "Vigilar condiciones",
+  "caso": "México: Mexicana–Aeroméxico (2007)",
+  "hallazgo": "La autoridad no autorizó la compra. Trató cada par de ciudades como mercado, separó Toluca del AICM y consideró que liberar horarios no servía si no se garantizaba que un rival pudiera usarlos.",
+  "leccion": "Contraste directo con la decisión de 2026 y criterio propio sobre qué hace idóneo a un remedio.",
+  "url": "https://normaplus.ai/case-search?caseLink=CNT-101-2007&details=true",
+  "fuente": "Expediente CNT-101-2007",
+  "lectura": "ficha"
+ },
+ {
+  "tema": "Vigilar condiciones",
+  "caso": "Reino Unido: evaluación de remedios (CMA186, 2023)",
+  "hallazgo": "Los remedios de conducta, como los topes de precio, son más complejos y “carry significantly higher risks” que los estructurales. Señala cuatro riesgos: especificación, elusión, distorsión y vigilancia. Un tope puede disuadir la entrada de rivales.",
+  "leccion": "Sirve de lista de revisión para cada condición. Recomienda un vigilante externo o el regulador del sector, y un remedio de respaldo creíble.",
+  "url": "https://www.gov.uk/government/publications/understanding-past-merger-remedies",
+  "fuente": "CMA186, párrs. 5.30 a 5.35",
+  "lectura": "leída"
+ },
+ {
+  "tema": "Vigilar condiciones",
+  "caso": "Chile: LAN–TAM (2011)",
+  "hallazgo": "Se aprobó con 14 medidas. En 2015 la fiscalía acusó a Latam de incumplir una (códigos compartidos) y pidió 5,000 UTA de multa. Terminó en conciliación, sin multa ni reconocimiento de infracción.",
+  "leccion": "El litigio llegó cuatro años después y por una condición operativa, no por precios.",
+  "url": "https://www.fne.gob.cl/fne-acusa-a-latam-de-incumplir-parte-de-la-resolucion-que-autorizo-la-fusion-de-lan-y-tam-en-2011/",
+  "fuente": "FNE, 10 jun 2015; desenlace según La Tercera",
+  "lectura": "leída; desenlace en extracto"
+ },
+ {
+  "tema": "Vigilar condiciones",
+  "caso": "Colombia: Avianca–Viva Air (2023)",
+  "hallazgo": "La autoridad aprobó con condiciones sobre horarios, tarifas y continuidad de Viva. Avianca desistió porque las consideró inviables; Viva ya había dejado de volar.",
+  "leccion": "Una condición que la parte no puede cumplir puede tirar la operación completa.",
+  "url": "https://www.avianca.com/en/about-us/av-news/2023/may-13/",
+  "fuente": "Avianca e Infobae, may 2023",
+  "lectura": "extracto"
+ },
+ {
+  "tema": "Vigilar condiciones",
+  "caso": "Unión Europea: cesión de horarios",
+  "hallazgo": "De 9 rutas ofrecidas en Air France–KLM, los rivales tomaron 3. En Lufthansa–Swiss, ninguna de 11 seguía ocupada casi 20 años después.",
+  "leccion": "Ofrecer acceso no garantiza entrada. Desde Lufthansa–ITA, la Comisión exige aprobar antes a quien tomará el remedio.",
+  "url": "https://eutraveltech.eu/time-walk-away-from-the-slot-machine-the-eus-changing-perspective-on-airline-merger-remedies/",
+  "fuente": "EU Travel Tech, 2024 (asociación con interés en el tema)",
+  "lectura": "leída"
+ },
+ {
+  "tema": "Medir el efecto",
+  "caso": "EE. UU.: Southwest–AirTran (2011)",
+  "hallazgo": "Fusión de dos aerolíneas de bajo costo. Las tarifas subieron 3.7% en 104 rutas donde coincidían (intervalo 2.1% a 5.3%). También subieron donde una era rival potencial: 6.6% y 3.3%.",
+  "leccion": "Es la mejor referencia de magnitud para Viva–Volaris. Hay que medir también rutas donde solo vuela una.",
+  "url": "https://files.gao.gov/reports/GAO-26-107740/index.html",
+  "fuente": "Le (2016), en GAO-26-107740, tabla 1 y nota 38",
+  "lectura": "leída en GAO"
+ },
+ {
+  "tema": "Medir el efecto",
+  "caso": "EE. UU.: revisión de la GAO (2026)",
+  "hallazgo": "De 12 estudios de tarifas, 8 hallaron alzas donde se eliminó un rival directo. Los tres más sólidos: entre 1% y 8%.",
+  "leccion": "Fija el tamaño de efecto que un buen diseño debe poder detectar.",
+  "url": "https://files.gao.gov/reports/GAO-26-107740/index.html",
+  "fuente": "GAO-26-107740, jun 2026",
+  "lectura": "leída en parte",
+  "contra": "Los otros 4 de 12 estudios hallaron bajas, efectos mixtos o ninguno. Donde Southwest entró después de fusionarse, las tarifas bajaron de 3% a 9%."
+ },
+ {
+  "tema": "Medir el efecto",
+  "caso": "Brasil: Gol–Webjet (2011)",
+  "hallazgo": "El CADE halló tarifas de Gol 8% menores en rutas traslapadas. Otro estudio del mismo CADE halló alzas de 9.2% a 10.5% donde Webjet era solo un rival potencial.",
+  "leccion": "Medir únicamente las rutas traslapadas puede llevar a la conclusión contraria.",
+  "url": "https://centrocompetencia.com/evaluacion-expost-fusion-aerolineas-brasileras-importancia-competencia-potencial/",
+  "fuente": "CeCo (12 sep 2023) y CADE (2021)",
+  "lectura": "leída",
+  "contra": "En las rutas traslapadas, junto con la baja de tarifas, Gol vendió cerca de 38% más asientos. Parte puede ser pasajeros que antes volaban en Webjet."
+ },
+ {
+  "tema": "Medir el efecto",
+  "caso": "EE. UU.: tres fusiones revisadas (Aryal y otros, 2025)",
+  "hallazgo": "Con el método usual las tarifas parecen bajar entre 3.5% y 7.5%. Al corregir tendencias previas, el resultado se revierte o desaparece.",
+  "leccion": "Las tendencias previas no se suponen, se prueban. Hay que sacar del control las rutas afectadas por otras fusiones.",
+  "url": "https://arxiv.org/abs/2503.15785",
+  "fuente": "arXiv 2503.15785",
+  "lectura": "leída en parte"
+ },
+ {
+  "tema": "Publicar indicadores",
+  "caso": "Australia: vigilancia de la ACCC",
+  "hallazgo": "Reporte al menos trimestral con tarifas, capacidad, ocupación, puntualidad, cancelaciones y cuotas, con datos que las aerolíneas deben entregar. La vigilancia se extendió hasta 2029.",
+  "leccion": "Es el modelo de tablero público. La diferencia es que allá la autoridad puede exigir los datos.",
+  "url": "https://www.accc.gov.au/by-industry/travel-and-airports/domestic-airline-monitoring",
+  "fuente": "ACCC",
+  "lectura": "extracto; el sitio bloqueó la lectura"
+ }
+]
