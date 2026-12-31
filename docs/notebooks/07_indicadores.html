@@ -8458,11 +8458,16 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Aeropuertos-y-dependencia">Aeropuertos y dependencia<a class="anchor-link" href="#Aeropuertos-y-dependencia">¶</a></h2><p>Dependencia = porcentaje de pasajeros domésticos en rutas donde solo se identifica a Viva, a Volaris o a ambas.</p>
+<h2 id="Aeropuertos:-rutas-sin-otro-rival-y-rutas-con-Viva-o-Volaris">Aeropuertos: rutas sin otro rival y rutas con Viva o Volaris<a class="anchor-link" href="#Aeropuertos:-rutas-sin-otro-rival-y-rutas-con-Viva-o-Volaris">¶</a></h2><p>Dos medidas, ambas como porcentaje de los pasajeros domésticos del aeropuerto:</p>
+<ul>
+<li><code>dep</code>, <strong>sin otro rival</strong>: rutas donde solo se identifica a Viva, a Volaris o a ambas.</li>
+<li><code>con</code>, <strong>con Viva o Volaris</strong>: rutas donde vuela al menos una de las dos, haya o no otra aerolínea.</li>
+</ul>
+<p>Un 0% en la primera no significa que no operen ahí. En el AICM es 0% porque Aeroméxico aparece en todas las rutas. Miden presencia, no cuota.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c13">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c13">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8473,15 +8478,22 @@ a.anchor-link {
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">p</span><span class="p">[</span><span class="s2">"i"</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">aeropuerto</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">iata</span><span class="p">);</span> <span class="n">pp</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">medida</span> <span class="o">==</span> <span class="s2">"pasajeros"</span><span class="p">]</span>
 <span class="n">dep</span> <span class="o">=</span> <span class="p">{}</span>
 <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">R</span><span class="p">:</span>
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">x</span><span class="p">[</span><span class="s2">"p"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"-"</span><span class="p">):</span> <span class="n">e</span> <span class="o">=</span> <span class="n">dep</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]);</span> <span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="n">x</span><span class="p">[</span><span class="s2">"pax"</span><span class="p">];</span> <span class="n">e</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="n">x</span><span class="p">[</span><span class="s2">"pax"</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"k"</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ambas"</span><span class="p">,</span><span class="s2">"una"</span><span class="p">));</span> <span class="n">e</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">+=</span> <span class="n">x</span><span class="p">[</span><span class="s2">"pax"</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"k"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"ambas"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">x</span><span class="p">[</span><span class="s2">"p"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"-"</span><span class="p">):</span> <span class="n">e</span> <span class="o">=</span> <span class="n">dep</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]);</span> <span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="n">x</span><span class="p">[</span><span class="s2">"pax"</span><span class="p">];</span> <span class="n">e</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="n">x</span><span class="p">[</span><span class="s2">"pax"</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"k"</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ambas"</span><span class="p">,</span><span class="s2">"una"</span><span class="p">));</span> <span class="n">e</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">+=</span> <span class="n">x</span><span class="p">[</span><span class="s2">"pax"</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"k"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"ambas"</span><span class="p">);</span> <span class="n">e</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">+=</span> <span class="n">x</span><span class="p">[</span><span class="s2">"pax"</span><span class="p">]</span><span class="o">*</span><span class="nb">bool</span><span class="p">({</span><span class="s2">"VB"</span><span class="p">,</span> <span class="s2">"Y4"</span><span class="p">}</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"c"</span><span class="p">]))</span>
 <span class="n">A</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">pp</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"i"</span><span class="p">])</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"i"</span><span class="p">):</span>
     <span class="n">f</span> <span class="o">=</span> <span class="p">{</span><span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ytd</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">valor</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2019</span><span class="p">,</span> <span class="n">Y</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">Y</span><span class="p">)}</span>
     <span class="k">if</span> <span class="n">f</span><span class="p">[</span><span class="n">Y</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">5000</span><span class="p">:</span> <span class="k">continue</span>
-    <span class="n">e</span> <span class="o">=</span> <span class="n">dep</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]);</span> <span class="n">intl</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ytd</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="n">g</span><span class="o">.</span><span class="n">tipo</span> <span class="o">==</span> <span class="s2">"int"</span><span class="p">],</span> <span class="n">Y</span><span class="p">)</span><span class="o">.</span><span class="n">valor</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
-    <span class="n">A</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">g</span><span class="o">=</span><span class="n">g</span><span class="p">[</span><span class="n">g</span><span class="o">.</span><span class="n">anio</span> <span class="o">==</span> <span class="n">Y</span><span class="p">]</span><span class="o">.</span><span class="n">grupo</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">pax</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="n">Y</span><span class="p">]),</span> <span class="n">v</span><span class="o">=</span><span class="n">var</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="n">Y</span><span class="p">],</span> <span class="n">f</span><span class="p">[</span><span class="n">Y</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="n">v19</span><span class="o">=</span><span class="n">var</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="n">Y</span><span class="p">],</span> <span class="n">f</span><span class="p">[</span><span class="mi">2019</span><span class="p">])</span> <span class="k">if</span> <span class="n">f</span><span class="p">[</span><span class="mi">2019</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">5000</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">intl</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mi">100</span><span class="o">*</span><span class="n">intl</span><span class="o">/</span><span class="n">f</span><span class="p">[</span><span class="n">Y</span><span class="p">]),</span> <span class="n">dep</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mi">100</span><span class="o">*</span><span class="n">e</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">amb</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mi">100</span><span class="o">*</span><span class="n">e</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">/</span><span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">e</span> <span class="o">=</span> <span class="n">dep</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]);</span> <span class="n">intl</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ytd</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="n">g</span><span class="o">.</span><span class="n">tipo</span> <span class="o">==</span> <span class="s2">"int"</span><span class="p">],</span> <span class="n">Y</span><span class="p">)</span><span class="o">.</span><span class="n">valor</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="n">A</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">g</span><span class="o">=</span><span class="n">g</span><span class="p">[</span><span class="n">g</span><span class="o">.</span><span class="n">anio</span> <span class="o">==</span> <span class="n">Y</span><span class="p">]</span><span class="o">.</span><span class="n">grupo</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">pax</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="n">Y</span><span class="p">]),</span> <span class="n">v</span><span class="o">=</span><span class="n">var</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="n">Y</span><span class="p">],</span> <span class="n">f</span><span class="p">[</span><span class="n">Y</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="n">v19</span><span class="o">=</span><span class="n">var</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="n">Y</span><span class="p">],</span> <span class="n">f</span><span class="p">[</span><span class="mi">2019</span><span class="p">])</span> <span class="k">if</span> <span class="n">f</span><span class="p">[</span><span class="mi">2019</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">5000</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">intl</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mi">100</span><span class="o">*</span><span class="n">intl</span><span class="o">/</span><span class="n">f</span><span class="p">[</span><span class="n">Y</span><span class="p">]),</span> <span class="n">dep</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mi">100</span><span class="o">*</span><span class="n">e</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">amb</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mi">100</span><span class="o">*</span><span class="n">e</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">/</span><span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">con</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mi">100</span><span class="o">*</span><span class="n">e</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">/</span><span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">s</span><span class="o">=</span><span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">ytd</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">valor</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="o">/</span><span class="mf">1e6</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2006</span><span class="p">,</span> <span class="n">Y</span><span class="o">+</span><span class="mi">1</span><span class="p">)]))</span>
 <span class="n">A</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="s2">"pax"</span><span class="p">]);</span> <span class="n">J</span><span class="p">[</span><span class="s2">"aeropuertos"</span><span class="p">]</span> <span class="o">=</span> <span class="n">A</span>
+<span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="s2">"dep"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">a</span><span class="p">[</span><span class="s2">"con"</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">A</span> <span class="k">if</span> <span class="n">a</span><span class="p">[</span><span class="s2">"dep"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+<span class="c1"># Ejemplos para la página: qué hay detrás de las dos columnas en tres aeropuertos</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">ejemplo</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">([</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">R</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">x</span><span class="p">[</span><span class="s2">"p"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)],</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="s2">"pax"</span><span class="p">]);</span> <span class="n">a</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">A</span> <span class="k">if</span> <span class="n">a</span><span class="p">[</span><span class="s2">"i"</span><span class="p">]</span> <span class="o">==</span> <span class="n">i</span><span class="p">);</span> <span class="n">g</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">m</span> <span class="k">if</span> <span class="p">{</span><span class="s2">"VB"</span><span class="p">,</span> <span class="s2">"Y4"</span><span class="p">}</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"c"</span><span class="p">])]</span>
+    <span class="n">una</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">q</span><span class="p">:</span> <span class="nb">next</span><span class="p">((</span><span class="nb">dict</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="n">x</span><span class="p">[</span><span class="s2">"p"</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">x</span><span class="p">[</span><span class="s2">"c"</span><span class="p">])</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">m</span> <span class="k">if</span> <span class="n">q</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">m</span><span class="p">),</span> <span class="n">dep</span><span class="o">=</span><span class="n">a</span><span class="p">[</span><span class="s2">"dep"</span><span class="p">],</span> <span class="n">con</span><span class="o">=</span><span class="n">a</span><span class="p">[</span><span class="s2">"con"</span><span class="p">],</span> <span class="n">rivales</span><span class="o">=</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="nb">set</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"c"</span><span class="p">])</span> <span class="o">-</span> <span class="p">{</span><span class="s2">"VB"</span><span class="p">,</span> <span class="s2">"Y4"</span><span class="p">}</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">g</span><span class="p">]))</span> <span class="k">if</span> <span class="n">g</span> <span class="k">else</span> <span class="p">[],</span> <span class="n">sin</span><span class="o">=</span><span class="n">una</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="s2">"k"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"ambas"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">una</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="s2">"k"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"una"</span><span class="p">),</span> <span class="n">conr</span><span class="o">=</span><span class="n">una</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="s2">"k"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"ambas_rival"</span><span class="p">))</span>
+<span class="n">J</span><span class="p">[</span><span class="s2">"ejemplos"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">ejemplo</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"MEX"</span><span class="p">,</span> <span class="s2">"MTY"</span><span class="p">,</span> <span class="s2">"TLC"</span><span class="p">)];</span> <span class="nb">print</span><span class="p">(</span><span class="n">J</span><span class="p">[</span><span class="s2">"ejemplos"</span><span class="p">])</span>
 <span class="n">gs</span> <span class="o">=</span> <span class="n">pp</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">ok</span><span class="o">=</span><span class="n">pp</span><span class="o">.</span><span class="n">mes</span> <span class="o">&lt;=</span> <span class="n">M</span><span class="p">)[</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">ok</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"grupo"</span><span class="p">,</span><span class="s2">"anio"</span><span class="p">])</span><span class="o">.</span><span class="n">valor</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">unstack</span><span class="p">(</span><span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">ga</span> <span class="o">=</span> <span class="p">{</span><span class="n">a</span><span class="p">[</span><span class="s2">"i"</span><span class="p">]:</span> <span class="n">a</span><span class="p">[</span><span class="s2">"g"</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">A</span><span class="p">};</span> <span class="n">ex</span> <span class="o">=</span> <span class="p">{}</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">dep</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -8489,6 +8501,19 @@ a.anchor-link {
 <span class="n">J</span><span class="p">[</span><span class="s2">"grupos"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">g</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">pax</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">Y</span><span class="p">]),</span> <span class="n">v</span><span class="o">=</span><span class="n">var</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">Y</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="n">Y</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="n">dep</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mi">100</span><span class="o">*</span><span class="n">ex</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="n">ex</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">ex</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dep_tot</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mi">100</span><span class="o">*</span><span class="n">ex</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="n">x</span><span class="p">[</span><span class="n">Y</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ex</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">gs</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">iterrows</span><span class="p">()</span> <span class="k">if</span> <span class="n">x</span><span class="p">[</span><span class="n">Y</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">5e5</span><span class="p">]</span>
 <span class="n">J</span><span class="p">[</span><span class="s2">"nombres"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="n">nom</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">usados</span><span class="p">};</span> <span class="n">J</span><span class="p">[</span><span class="s2">"coord"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">geo</span><span class="o">.</span><span class="n">longitude_deg</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">geo</span><span class="o">.</span><span class="n">latitude_deg</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="mi">3</span><span class="p">)]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">usados</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">geo</span><span class="o">.</span><span class="n">index</span><span class="p">}</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>[{'i': 'MEX', 'n': 45, 'dep': 0, 'con': 91, 'rivales': ['AM'], 'sin': None, 'conr': {'p': 'MEX-MTY', 'c': ['AM', 'VB', 'Y4']}}, {'i': 'MTY', 'n': 36, 'dep': 68, 'con': 100, 'rivales': [], 'sin': {'p': 'CUN-MTY', 'c': ['VB', 'Y4']}, 'conr': {'p': 'MEX-MTY', 'c': ['AM', 'VB', 'Y4']}}, {'i': 'TLC', 'n': 7, 'dep': 100, 'con': 100, 'rivales': [], 'sin': {'p': 'MTY-TLC', 'c': ['VB', 'Y4']}, 'conr': None}]
+</pre>
 </div>
 </div>
 </div>
@@ -8540,6 +8565,7 @@ a.anchor-link {
 <th>intl</th>
 <th>dep</th>
 <th>amb</th>
+<th>con</th>
 </tr>
 </thead>
 <tbody>
@@ -8553,6 +8579,7 @@ a.anchor-link {
 <td>40</td>
 <td>0</td>
 <td>0</td>
+<td>91</td>
 </tr>
 <tr>
 <th>1</th>
@@ -8564,6 +8591,7 @@ a.anchor-link {
 <td>65</td>
 <td>58</td>
 <td>46</td>
+<td>100</td>
 </tr>
 <tr>
 <th>2</th>
@@ -8575,6 +8603,7 @@ a.anchor-link {
 <td>33</td>
 <td>59</td>
 <td>47</td>
+<td>100</td>
 </tr>
 <tr>
 <th>3</th>
@@ -8586,6 +8615,7 @@ a.anchor-link {
 <td>17</td>
 <td>68</td>
 <td>51</td>
+<td>100</td>
 </tr>
 <tr>
 <th>4</th>
@@ -8597,6 +8627,7 @@ a.anchor-link {
 <td>1</td>
 <td>65</td>
 <td>43</td>
+<td>100</td>
 </tr>
 <tr>
 <th>5</th>
@@ -8608,6 +8639,7 @@ a.anchor-link {
 <td>6</td>
 <td>20</td>
 <td>6</td>
+<td>98</td>
 </tr>
 <tr>
 <th>6</th>
@@ -8619,6 +8651,7 @@ a.anchor-link {
 <td>60</td>
 <td>62</td>
 <td>48</td>
+<td>100</td>
 </tr>
 <tr>
 <th>7</th>
@@ -8630,6 +8663,7 @@ a.anchor-link {
 <td>51</td>
 <td>59</td>
 <td>47</td>
+<td>100</td>
 </tr>
 <tr>
 <th>8</th>
@@ -8641,6 +8675,7 @@ a.anchor-link {
 <td>10</td>
 <td>39</td>
 <td>25</td>
+<td>100</td>
 </tr>
 <tr>
 <th>9</th>
@@ -8652,6 +8687,7 @@ a.anchor-link {
 <td>32</td>
 <td>80</td>
 <td>63</td>
+<td>83</td>
 </tr>
 <tr>
 <th>10</th>
@@ -8663,6 +8699,7 @@ a.anchor-link {
 <td>34</td>
 <td>85</td>
 <td>65</td>
+<td>88</td>
 </tr>
 <tr>
 <th>11</th>
@@ -8674,6 +8711,7 @@ a.anchor-link {
 <td>3</td>
 <td>83</td>
 <td>60</td>
+<td>99</td>
 </tr>
 <tr>
 <th>12</th>
@@ -8685,6 +8723,7 @@ a.anchor-link {
 <td>4</td>
 <td>50</td>
 <td>20</td>
+<td>97</td>
 </tr>
 <tr>
 <th>13</th>
@@ -8696,6 +8735,7 @@ a.anchor-link {
 <td>9</td>
 <td>46</td>
 <td>14</td>
+<td>96</td>
 </tr>
 <tr>
 <th>14</th>
@@ -8707,6 +8747,7 @@ a.anchor-link {
 <td>1</td>
 <td>62</td>
 <td>39</td>
+<td>98</td>
 </tr>
 <tr>
 <th>15</th>
@@ -8718,6 +8759,7 @@ a.anchor-link {
 <td>8</td>
 <td>60</td>
 <td>23</td>
+<td>98</td>
 </tr>
 <tr>
 <th>16</th>
@@ -8729,6 +8771,7 @@ a.anchor-link {
 <td>2</td>
 <td>100</td>
 <td>75</td>
+<td>100</td>
 </tr>
 <tr>
 <th>17</th>
@@ -8740,6 +8783,7 @@ a.anchor-link {
 <td>13</td>
 <td>49</td>
 <td>27</td>
+<td>100</td>
 </tr>
 <tr>
 <th>18</th>
@@ -8751,6 +8795,7 @@ a.anchor-link {
 <td>2</td>
 <td>47</td>
 <td>32</td>
+<td>100</td>
 </tr>
 <tr>
 <th>19</th>
@@ -8762,6 +8807,7 @@ a.anchor-link {
 <td>19</td>
 <td>51</td>
 <td>29</td>
+<td>99</td>
 </tr>
 </tbody>
 </table>
